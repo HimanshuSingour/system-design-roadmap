@@ -1,6 +1,6 @@
 # Complete System Design Roadmap
 
-Every topic and question from the System Design courses on **AlgorithmXlr8**, laid out as tree hierarchies.
+Every topic and question from the System Design courses on **AlgorithmXlr8**, in tree hierarchy. Click any item to open it on the website.
 
 1. [HLD (High Level Design)](#1-hld-high-level-design) · 35 sections · 329 topics
 2. [LLD (Low Level Design)](#2-lld-low-level-design) · 16 sections · 143 topics
@@ -15,1415 +15,1385 @@ Every topic and question from the System Design courses on **AlgorithmXlr8**, la
 
 ## 1. HLD (High Level Design)
 
-```text
-HLD
-├── 1. Introduction to System Design
-│   ├── What is System Design?
-│   ├── HLD vs LLD vs Machine Coding
-│   ├── How System Design is evaluated in interviews
-│   ├── Functional vs Non-Functional Requirements
-│   ├── What Happens When You Type a URL
-│   ├── Building Blocks of System Design
-│   ├── Scaling from Zero to a Million Users
-│   ├── Reading and Drawing Architecture Diagrams
-│   ├── Key System Design Terminology
-│   ├── Latency Numbers Every Engineer Should Know
-│   ├── Read Heavy vs Write Heavy Systems
-│   ├── Data Intensive vs Compute Intensive Systems
-│   └── Design Docs and Design Reviews
-├── 2. Core System Design Concepts
-│   ├── Scalability
-│   ├── Availability
-│   ├── Reliability
-│   ├── Single Point of Failure (SPOF)
-│   ├── Latency vs Throughput vs Bandwidth
-│   ├── Consistent Hashing
-│   ├── CAP Theorem
-│   ├── Consistency Models
-│   ├── Back-of-the-Envelope Estimation
-│   ├── Resilience
-│   ├── Maintainability
-│   └── Autoscaling
-├── 3. Networking Fundamentals
-│   ├── OSI Model
-│   ├── IP Addressing
-│   ├── TCP vs UDP
-│   ├── HTTP vs HTTPS
-│   ├── Domain Name System (DNS)
-│   ├── TLS Handshake Overview
-│   ├── Checksums
-│   ├── Proxy vs Reverse Proxy
-│   ├── NAT and Firewalls
-│   ├── HTTP/1.1 vs HTTP/2 vs HTTP/3
-│   ├── Keep-Alive Connections
-│   ├── HTTP Headers and Security Headers
-│   └── CORS
-├── 4. API Design
-│   ├── What is an API?
-│   ├── Data Formats (JSON, Protobuf, Avro)
-│   ├── API Architectural Styles
-│   ├── REST API Design
-│   ├── GraphQL Deep Dive
-│   ├── gRPC Deep Dive
-│   ├── API Versioning Strategies
-│   ├── Idempotency
-│   ├── Pagination and Filtering
-│   ├── Routing
-│   ├── Serialization and Deserialization
-│   ├── Request Validation and Transformation
-│   ├── CRUD API Design Deep Dive
-│   ├── OpenAPI and API Documentation Standards
-│   ├── API Composition
-│   └── Service Contracts
-├── 5. Database Fundamentals
-│   ├── Database Types
-│   ├── SQL vs NoSQL
-│   ├── ACID Transactions
-│   ├── Database Internals
-│   ├── How Databases Guarantee Durability
-│   ├── Elasticsearch and Search Systems
-│   ├── Database Schema Design
-│   ├── Normalization
-│   ├── Keys and Constraints
-│   ├── MVCC
-│   ├── Optimistic vs Pessimistic Locking
-│   └── Database Migrations
-├── 6. Caching
-│   ├── Caching Fundamentals
-│   ├── What is Caching?
-│   ├── Read-Through vs Write-Through Cache
-│   ├── Cache Eviction Policies
-│   ├── Distributed Caching
-│   ├── Content Delivery Network (CDN)
-│   ├── Distributed Cache Architecture
-│   ├── Cache Invalidation
-│   ├── Cache Stampede
-│   ├── Cache Warming
-│   ├── Cache Consistency
-│   ├── Negative Caching
-│   ├── Hot Keys
-│   ├── Multi-Level Caching
-│   ├── Browser Caching
-│   ├── HTTP Cache-Control
-│   └── Request Coalescing
-├── 7. Load Balancing
-│   ├── What are Load Balancers?
-│   ├── Load Balancing Algorithms
-│   ├── DNS Load Balancing
-│   ├── Anycast Routing
-│   ├── Global vs Regional Load Balancers
-│   ├── Hardware vs Software Load Balancers
-│   ├── Rendezvous Hashing
-│   ├── Health Checks (Active vs Passive)
-│   ├── Sticky Sessions
-│   ├── Load Balancer Failover
-│   └── Load Shedding
-├── 8. Database Read Scaling
-│   ├── Indexing
-│   ├── Query Optimization
-│   ├── Read Replicas
-│   ├── Denormalization
-│   ├── Materialized Views
-│   ├── Connection Pooling
-│   └── N+1 Query Problem
-├── 9. Database Write Scaling
-│   ├── Vertical Partitioning
-│   ├── Sharding
-│   ├── Sharding vs Partitioning
-│   ├── Data Compression
-│   ├── Multi-Region Databases
-│   ├── Hot Partitions
-│   └── Cross-Shard Queries and Transactions
-├── 10. Communication Patterns
-│   ├── Synchronous Communication
-│   ├── Asynchronous Communication
-│   ├── Real-Time Communication
-│   ├── Long Polling
-│   ├── WebSockets
-│   ├── Server-Sent Events (SSE)
-│   ├── Webhooks
-│   ├── WebRTC
-│   ├── Message Queues
-│   ├── Publish-Subscribe
-│   ├── Dead Letter Queues
-│   ├── Change Data Capture (CDC)
-│   ├── Message Delivery Semantics
-│   ├── Backpressure Handling
-│   └── Transactional Emails and Notifications
-├── 11. API Security
-│   ├── Authentication vs Authorization
-│   ├── Session vs Token Based Authentication
-│   ├── JWT
-│   ├── OAuth / OAuth2
-│   ├── Single Sign-On (SSO)
-│   ├── OpenID Connect
-│   ├── API Keys
-│   ├── Multi-Factor Authentication (MFA)
-│   └── Service-to-Service Authentication
-├── 12. Architectural Patterns
-│   ├── Client-Server Architecture
-│   ├── Monolithic Architecture
-│   ├── Microservices Architecture
-│   ├── Layered Architecture
-│   ├── Serverless Architecture
-│   ├── Event-Driven Architecture
-│   ├── CQRS
-│   ├── Event Sourcing
-│   ├── Peer-to-Peer (P2P) Architecture
-│   ├── Hexagonal Architecture
-│   ├── The Twelve-Factor App
-│   ├── Modular Monolith
-│   ├── Space-Based Architecture
-│   ├── Pipe-and-Filter Architecture
-│   ├── Master-Worker Architecture
-│   ├── Cell-Based Architecture
-│   ├── Plugin Architecture
-│   └── Edge Computing
-├── 13. System Design Tradeoffs
-│   ├── Vertical vs Horizontal Scaling
-│   ├── Concurrency vs Parallelism
-│   ├── Long Polling vs WebSockets
-│   ├── Stateful vs Stateless Architecture
-│   ├── Strong vs Eventual Consistency
-│   ├── Push vs Pull Architecture
-│   ├── Cost vs Performance Tradeoffs
-│   └── Latency vs Consistency Tradeoffs
-├── 14. Storage Systems
-│   ├── Object Storage
-│   ├── File Storage
-│   ├── Block Storage
-│   ├── Distributed File Systems
-│   ├── Data Durability and Replication
-│   ├── Data Archiving
-│   ├── Content-Addressable Storage
-│   ├── Metadata Storage
-│   ├── Erasure Coding
-│   ├── Data Deduplication
-│   ├── Storage Tiering (Hot vs Cold)
-│   ├── Data Retention and Lifecycle Policies
-│   └── Immutable Storage
-├── 15. Messaging Systems
-│   ├── Kafka for System Design
-│   ├── RabbitMQ vs SQS vs SNS vs Pulsar
-│   ├── Message Acknowledgments
-│   ├── Message Ordering
-│   ├── Message Retention
-│   ├── Delayed Messages
-│   ├── Message Batching
-│   ├── Transactional Outbox Pattern
-│   ├── Inbox Pattern
-│   ├── Schema Registry and Schema Evolution
-│   ├── Fan-Out and Fan-In
-│   ├── Scatter-Gather and Aggregator
-│   ├── Routing Slip
-│   ├── Claim Check Pattern
-│   └── Command Message and Message Envelope
-├── 16. Microservices Patterns
-│   ├── Service Discovery
-│   ├── API Gateway Pattern
-│   ├── Backend for Frontend (BFF)
-│   ├── Sidecar Pattern
-│   ├── Circuit Breaker Pattern
-│   ├── Bulkhead Pattern
-│   ├── Strangler Fig Pattern
-│   ├── Service Mesh
-│   ├── Distributed Configuration
-│   ├── Configuration Management
-│   ├── Service Decomposition
-│   ├── Database per Service
-│   ├── Ambassador Pattern
-│   ├── Graceful Degradation
-│   └── Microservices Testing
-├── 17. API Infrastructure
-│   ├── API Gateways
-│   ├── Rate Limiting
-│   ├── Throttling vs Rate Limiting
-│   └── Request Hedging
-├── 18. Rate Limiting and Traffic Management
-│   ├── API Quotas and Usage-Based Limits
-│   ├── Burst Traffic Handling
-│   ├── Concurrency Limits
-│   ├── Fair Queuing and Priority Queues
-│   ├── Admission Control
-│   ├── Traffic Shaping
-│   └── Distributed Counters
-├── 19. Distributed Systems Fundamentals
-│   ├── What is a Distributed System?
-│   ├── Distributed State
-│   └── Anti-Entropy, Read Repair and Hinted Handoff
-├── 20. Failure Handling
-│   ├── Heartbeats
-│   ├── Handling Failures in Distributed Systems
-│   ├── Failure Detection Mechanisms
-│   └── Graceful Shutdown
-├── 21. High Availability and Disaster Recovery
-│   ├── Active-Active vs Active-Passive
-│   ├── Hot, Warm and Cold Standby
-│   ├── Failover Strategies
-│   ├── Disaster Recovery
-│   ├── RTO and RPO
-│   ├── Backup and Point-in-Time Recovery
-│   ├── Chaos Engineering and Fault Injection
-│   └── Multi-AZ Deployment
-├── 22. Distributed Transactions
-│   ├── Two-Phase Commit (2PC)
-│   ├── Three-Phase Commit (3PC)
-│   ├── SAGA Pattern
-│   └── ACID vs BASE
-├── 23. Coordination and Consensus
-│   ├── Consensus Algorithms Overview
-│   ├── Leader Election
-│   ├── Gossip Protocol
-│   ├── Distributed Locking
-│   ├── Byzantine Fault Tolerance
-│   └── Split-Brain Problem
-├── 24. Time and Ordering
-│   ├── Clock Skew
-│   └── Vector Clocks
-├── 25. Indexing and Storage Engines
-│   ├── Bloom Filters
-│   ├── B-Trees and B+ Trees
-│   ├── LSM Trees
-│   └── Write-Ahead Logging (WAL)
-├── 26. Data Structures for Scale
-│   ├── Geohash
-│   ├── Quad Trees
-│   ├── R-Trees
-│   ├── Skip Lists
-│   ├── Merkle Trees
-│   ├── HyperLogLog
-│   └── Count-Min Sketch
-├── 27. Observability
-│   ├── Three Pillars of Observability
-│   ├── Logging Best Practices
-│   ├── Log Aggregation
-│   ├── Correlation IDs
-│   ├── Metrics and Instrumentation
-│   ├── Alerting and Monitoring
-│   ├── Dashboards and Runbooks
-│   ├── Distributed Tracing
-│   ├── SLOs, SLIs, SLAs
-│   ├── Golden Signals, RED and USE Methods
-│   ├── Latency Percentiles and Tail Latency
-│   └── Synthetic vs Real User Monitoring
-├── 28. Real-Time Systems
-│   ├── Presence, Online Status and Typing Indicators
-│   ├── Chat Message Storage
-│   ├── Offline Message Delivery
-│   ├── Connection Management
-│   ├── Real-Time Leaderboards
-│   ├── Real-Time Collaboration
-│   ├── Operational Transformation
-│   └── CRDTs (Conflict-Free Replicated Data Types)
-├── 29. Search Systems
-│   ├── Text Analysis (Tokenization, Stemming, Stop Words)
-│   ├── Relevance Scoring (TF-IDF, BM25)
-│   ├── Fuzzy Search
-│   ├── Autocomplete and Typeahead
-│   └── Faceted Search
-├── 30. Content Delivery and Media
-│   ├── Signed URLs and Signed Cookies
-│   ├── Image Optimization
-│   └── Video Streaming (Adaptive Bitrate, HLS, DASH)
-├── 31. Big Data Processing
-│   ├── Batch vs Stream Processing
-│   ├── MapReduce
-│   ├── ETL Pipelines
-│   ├── Data Lakes
-│   ├── Data Warehousing
-│   ├── Data Lakehouse
-│   ├── Lambda Architecture
-│   ├── Kappa Architecture
-│   ├── Streaming Engines
-│   ├── Exactly-Once Processing Semantics
-│   ├── OLTP vs OLAP
-│   ├── Windowing and Aggregation
-│   ├── Data Lineage and Data Quality
-│   ├── Event Analytics
-│   └── Reservoir Sampling
-├── 32. Advanced Security
-│   ├── SSL/TLS Deep Dive
-│   ├── RBAC
-│   ├── Secrets Management
-│   ├── SAML
-│   ├── Encryption at Rest and in Transit
-│   ├── Zero Trust Architecture
-│   ├── Principle of Least Privilege
-│   ├── Token Rotation and Revocation
-│   ├── Common Web Attacks (SQL Injection, XSS, CSRF, SSRF)
-│   ├── DDoS Protection and WAF
-│   ├── Audit Logging
-│   ├── Data Masking and PII Protection
-│   └── Threat Modeling
-├── 33. Domain-Driven Design
-│   ├── What is Domain-Driven Design?
-│   ├── Bounded Contexts
-│   ├── Aggregates
-│   ├── Domain Events
-│   └── Anti-Corruption Layer
-├── 34. Multi-Tenancy
-│   ├── Single-Tenant vs Multi-Tenant
-│   ├── Tenancy Data Models
-│   ├── Tenant Identification and Context
-│   ├── Tenant Isolation
-│   ├── Noisy Neighbor Problem
-│   ├── Tenant Quotas and Rate Limits
-│   ├── Tenant Configuration and Encryption
-│   ├── Tenant-Aware Caching and Sharding
-│   ├── Tenant Provisioning and Migration
-│   ├── Tenant Data Export and Deletion
-│   └── Tenant-Level Monitoring
-└── 35. System Design Interview Preparation
-    ├── How to approach HLD interviews
-    ├── Requirement Clarification and Assumptions
-    ├── Capacity Estimation
-    ├── Bottleneck Identification
-    ├── Tradeoff Justification
-    ├── Common System Design Mistakes
-    └── End-to-End Case Studies
-```
+- **1. Introduction to System Design**
+  - [What is System Design?](https://algorithmxlr8.io/hld/topic/what-is-system-design)
+  - [HLD vs LLD vs Machine Coding](https://algorithmxlr8.io/hld/topic/hld-vs-lld-vs-machine-coding)
+  - [How System Design is evaluated in interviews](https://algorithmxlr8.io/hld/topic/system-design-interview-evaluation)
+  - [Functional vs Non-Functional Requirements](https://algorithmxlr8.io/hld/topic/functional-vs-non-functional-requirements)
+  - [What Happens When You Type a URL](https://algorithmxlr8.io/hld/topic/what-happens-when-you-type-a-url)
+  - [Building Blocks of System Design](https://algorithmxlr8.io/hld/topic/building-blocks-of-system-design)
+  - [Scaling from Zero to a Million Users](https://algorithmxlr8.io/hld/topic/scaling-from-zero-to-million-users)
+  - [Reading and Drawing Architecture Diagrams](https://algorithmxlr8.io/hld/topic/reading-and-drawing-architecture-diagrams)
+  - [Key System Design Terminology](https://algorithmxlr8.io/hld/topic/key-system-design-terminology)
+  - [Latency Numbers Every Engineer Should Know](https://algorithmxlr8.io/hld/topic/latency-numbers-every-engineer-should-know)
+  - [Read Heavy vs Write Heavy Systems](https://algorithmxlr8.io/hld/topic/read-heavy-vs-write-heavy-systems)
+  - [Data Intensive vs Compute Intensive Systems](https://algorithmxlr8.io/hld/topic/data-intensive-vs-compute-intensive-systems)
+  - [Design Docs and Design Reviews](https://algorithmxlr8.io/hld/topic/design-docs-and-design-reviews)
+- **2. Core System Design Concepts**
+  - [Scalability](https://algorithmxlr8.io/hld/topic/scalability)
+  - [Availability](https://algorithmxlr8.io/hld/topic/availability)
+  - [Reliability](https://algorithmxlr8.io/hld/topic/reliability)
+  - [Single Point of Failure (SPOF)](https://algorithmxlr8.io/hld/topic/single-point-of-failure)
+  - [Latency vs Throughput vs Bandwidth](https://algorithmxlr8.io/hld/topic/latency-throughput-bandwidth)
+  - [Consistent Hashing](https://algorithmxlr8.io/hld/topic/consistent-hashing)
+  - [CAP Theorem](https://algorithmxlr8.io/hld/topic/cap-theorem)
+  - [Consistency Models](https://algorithmxlr8.io/hld/topic/consistency-models)
+  - [Back-of-the-Envelope Estimation](https://algorithmxlr8.io/hld/topic/back-of-the-envelope-estimation)
+  - [Resilience](https://algorithmxlr8.io/hld/topic/resilience)
+  - [Maintainability](https://algorithmxlr8.io/hld/topic/maintainability)
+  - [Autoscaling](https://algorithmxlr8.io/hld/topic/autoscaling)
+- **3. Networking Fundamentals**
+  - [OSI Model](https://algorithmxlr8.io/hld/topic/osi-model)
+  - [IP Addressing](https://algorithmxlr8.io/hld/topic/ip-addressing)
+  - [TCP vs UDP](https://algorithmxlr8.io/hld/topic/tcp-vs-udp)
+  - [HTTP vs HTTPS](https://algorithmxlr8.io/hld/topic/http-vs-https)
+  - [Domain Name System (DNS)](https://algorithmxlr8.io/hld/topic/dns)
+  - [TLS Handshake Overview](https://algorithmxlr8.io/hld/topic/tls-handshake)
+  - [Checksums](https://algorithmxlr8.io/hld/topic/checksums)
+  - [Proxy vs Reverse Proxy](https://algorithmxlr8.io/hld/topic/proxy-vs-reverse-proxy)
+  - [NAT and Firewalls](https://algorithmxlr8.io/hld/topic/nat-and-firewalls)
+  - [HTTP/1.1 vs HTTP/2 vs HTTP/3](https://algorithmxlr8.io/hld/topic/http1-vs-http2-vs-http3)
+  - [Keep-Alive Connections](https://algorithmxlr8.io/hld/topic/keep-alive-connections)
+  - [HTTP Headers and Security Headers](https://algorithmxlr8.io/hld/topic/http-headers-and-security-headers)
+  - [CORS](https://algorithmxlr8.io/hld/topic/cors)
+- **4. API Design**
+  - [What is an API?](https://algorithmxlr8.io/hld/topic/what-is-an-api)
+  - [Data Formats (JSON, Protobuf, Avro)](https://algorithmxlr8.io/hld/topic/data-formats)
+  - [API Architectural Styles](https://algorithmxlr8.io/hld/topic/api-architectural-styles)
+  - [REST API Design](https://algorithmxlr8.io/hld/topic/rest-api-design)
+  - [GraphQL Deep Dive](https://algorithmxlr8.io/hld/topic/graphql-deep-dive)
+  - [gRPC Deep Dive](https://algorithmxlr8.io/hld/topic/grpc-deep-dive)
+  - [API Versioning Strategies](https://algorithmxlr8.io/hld/topic/api-versioning-strategies)
+  - [Idempotency](https://algorithmxlr8.io/hld/topic/idempotency)
+  - [Pagination and Filtering](https://algorithmxlr8.io/hld/topic/pagination-and-filtering)
+  - [Routing](https://algorithmxlr8.io/hld/topic/routing)
+  - [Serialization and Deserialization](https://algorithmxlr8.io/hld/topic/serialization-deserialization)
+  - [Request Validation and Transformation](https://algorithmxlr8.io/hld/topic/request-validation-and-transformation)
+  - [CRUD API Design Deep Dive](https://algorithmxlr8.io/hld/topic/crud-api-design)
+  - [OpenAPI and API Documentation Standards](https://algorithmxlr8.io/hld/topic/openapi-and-api-documentation)
+  - [API Composition](https://algorithmxlr8.io/hld/topic/api-composition)
+  - [Service Contracts](https://algorithmxlr8.io/hld/topic/service-contracts)
+- **5. Database Fundamentals**
+  - [Database Types](https://algorithmxlr8.io/hld/topic/database-types)
+  - [SQL vs NoSQL](https://algorithmxlr8.io/hld/topic/sql-vs-nosql)
+  - [ACID Transactions](https://algorithmxlr8.io/hld/topic/acid-transactions)
+  - [Database Internals](https://algorithmxlr8.io/hld/topic/database-internals)
+  - [How Databases Guarantee Durability](https://algorithmxlr8.io/hld/topic/database-durability)
+  - [Elasticsearch and Search Systems](https://algorithmxlr8.io/hld/topic/elasticsearch-and-search-systems)
+  - [Database Schema Design](https://algorithmxlr8.io/hld/topic/database-schema-design)
+  - [Normalization](https://algorithmxlr8.io/hld/topic/normalization)
+  - [Keys and Constraints](https://algorithmxlr8.io/hld/topic/keys-and-constraints)
+  - [MVCC](https://algorithmxlr8.io/hld/topic/mvcc)
+  - [Optimistic vs Pessimistic Locking](https://algorithmxlr8.io/hld/topic/optimistic-vs-pessimistic-locking)
+  - [Database Migrations](https://algorithmxlr8.io/hld/topic/database-migrations)
+- **6. Caching**
+  - [Caching Fundamentals](https://algorithmxlr8.io/hld/topic/caching-fundamentals)
+  - [What is Caching?](https://algorithmxlr8.io/hld/topic/what-is-caching)
+  - [Read-Through vs Write-Through Cache](https://algorithmxlr8.io/hld/topic/read-through-vs-write-through-cache)
+  - [Cache Eviction Policies](https://algorithmxlr8.io/hld/topic/cache-eviction-policies)
+  - [Distributed Caching](https://algorithmxlr8.io/hld/topic/distributed-caching)
+  - [Content Delivery Network (CDN)](https://algorithmxlr8.io/hld/topic/content-delivery-network)
+  - [Distributed Cache Architecture](https://algorithmxlr8.io/hld/topic/distributed-cache-architecture)
+  - [Cache Invalidation](https://algorithmxlr8.io/hld/topic/cache-invalidation)
+  - [Cache Stampede](https://algorithmxlr8.io/hld/topic/cache-stampede)
+  - [Cache Warming](https://algorithmxlr8.io/hld/topic/cache-warming)
+  - [Cache Consistency](https://algorithmxlr8.io/hld/topic/cache-consistency)
+  - [Negative Caching](https://algorithmxlr8.io/hld/topic/negative-caching)
+  - [Hot Keys](https://algorithmxlr8.io/hld/topic/hot-keys)
+  - [Multi-Level Caching](https://algorithmxlr8.io/hld/topic/multi-level-caching)
+  - [Browser Caching](https://algorithmxlr8.io/hld/topic/browser-caching)
+  - [HTTP Cache-Control](https://algorithmxlr8.io/hld/topic/http-cache-control)
+  - [Request Coalescing](https://algorithmxlr8.io/hld/topic/request-coalescing)
+- **7. Load Balancing**
+  - [What are Load Balancers?](https://algorithmxlr8.io/hld/topic/what-are-load-balancers)
+  - [Load Balancing Algorithms](https://algorithmxlr8.io/hld/topic/load-balancing-algorithms)
+  - [DNS Load Balancing](https://algorithmxlr8.io/hld/topic/dns-load-balancing)
+  - [Anycast Routing](https://algorithmxlr8.io/hld/topic/anycast-routing)
+  - [Global vs Regional Load Balancers](https://algorithmxlr8.io/hld/topic/global-vs-regional-load-balancers)
+  - [Hardware vs Software Load Balancers](https://algorithmxlr8.io/hld/topic/hardware-vs-software-load-balancers)
+  - [Rendezvous Hashing](https://algorithmxlr8.io/hld/topic/rendezvous-hashing)
+  - [Health Checks (Active vs Passive)](https://algorithmxlr8.io/hld/topic/health-checks)
+  - [Sticky Sessions](https://algorithmxlr8.io/hld/topic/sticky-sessions)
+  - [Load Balancer Failover](https://algorithmxlr8.io/hld/topic/load-balancer-failover)
+  - [Load Shedding](https://algorithmxlr8.io/hld/topic/load-shedding)
+- **8. Database Read Scaling**
+  - [Indexing](https://algorithmxlr8.io/hld/topic/indexing)
+  - [Query Optimization](https://algorithmxlr8.io/hld/topic/query-optimization)
+  - [Read Replicas](https://algorithmxlr8.io/hld/topic/read-replicas)
+  - [Denormalization](https://algorithmxlr8.io/hld/topic/denormalization)
+  - [Materialized Views](https://algorithmxlr8.io/hld/topic/materialized-views)
+  - [Connection Pooling](https://algorithmxlr8.io/hld/topic/connection-pooling)
+  - [N+1 Query Problem](https://algorithmxlr8.io/hld/topic/n-plus-one-query-problem)
+- **9. Database Write Scaling**
+  - [Vertical Partitioning](https://algorithmxlr8.io/hld/topic/vertical-partitioning)
+  - [Sharding](https://algorithmxlr8.io/hld/topic/sharding)
+  - [Sharding vs Partitioning](https://algorithmxlr8.io/hld/topic/sharding-vs-partitioning)
+  - [Data Compression](https://algorithmxlr8.io/hld/topic/data-compression)
+  - [Multi-Region Databases](https://algorithmxlr8.io/hld/topic/multi-region-databases)
+  - [Hot Partitions](https://algorithmxlr8.io/hld/topic/hot-partitions)
+  - [Cross-Shard Queries and Transactions](https://algorithmxlr8.io/hld/topic/cross-shard-queries-and-transactions)
+- **10. Communication Patterns**
+  - [Synchronous Communication](https://algorithmxlr8.io/hld/topic/synchronous-communication)
+  - [Asynchronous Communication](https://algorithmxlr8.io/hld/topic/asynchronous-communication)
+  - [Real-Time Communication](https://algorithmxlr8.io/hld/topic/real-time-communication)
+  - [Long Polling](https://algorithmxlr8.io/hld/topic/long-polling)
+  - [WebSockets](https://algorithmxlr8.io/hld/topic/websockets)
+  - [Server-Sent Events (SSE)](https://algorithmxlr8.io/hld/topic/server-sent-events)
+  - [Webhooks](https://algorithmxlr8.io/hld/topic/webhooks)
+  - [WebRTC](https://algorithmxlr8.io/hld/topic/webrtc)
+  - [Message Queues](https://algorithmxlr8.io/hld/topic/message-queues)
+  - [Publish-Subscribe](https://algorithmxlr8.io/hld/topic/publish-subscribe)
+  - [Dead Letter Queues](https://algorithmxlr8.io/hld/topic/dead-letter-queues)
+  - [Change Data Capture (CDC)](https://algorithmxlr8.io/hld/topic/change-data-capture)
+  - [Message Delivery Semantics](https://algorithmxlr8.io/hld/topic/message-delivery-semantics)
+  - [Backpressure Handling](https://algorithmxlr8.io/hld/topic/backpressure-handling)
+  - [Transactional Emails and Notifications](https://algorithmxlr8.io/hld/topic/transactional-emails-and-notifications)
+- **11. API Security**
+  - [Authentication vs Authorization](https://algorithmxlr8.io/hld/topic/authentication-vs-authorization)
+  - [Session vs Token Based Authentication](https://algorithmxlr8.io/hld/topic/session-vs-token-authentication)
+  - [JWT](https://algorithmxlr8.io/hld/topic/jwt)
+  - [OAuth / OAuth2](https://algorithmxlr8.io/hld/topic/oauth-oauth2)
+  - [Single Sign-On (SSO)](https://algorithmxlr8.io/hld/topic/single-sign-on)
+  - [OpenID Connect](https://algorithmxlr8.io/hld/topic/openid-connect)
+  - [API Keys](https://algorithmxlr8.io/hld/topic/api-keys)
+  - [Multi-Factor Authentication (MFA)](https://algorithmxlr8.io/hld/topic/multi-factor-authentication)
+  - [Service-to-Service Authentication](https://algorithmxlr8.io/hld/topic/service-to-service-authentication)
+- **12. Architectural Patterns**
+  - [Client-Server Architecture](https://algorithmxlr8.io/hld/topic/client-server-architecture)
+  - [Monolithic Architecture](https://algorithmxlr8.io/hld/topic/monolithic-architecture)
+  - [Microservices Architecture](https://algorithmxlr8.io/hld/topic/microservices-architecture)
+  - [Layered Architecture](https://algorithmxlr8.io/hld/topic/layered-architecture)
+  - [Serverless Architecture](https://algorithmxlr8.io/hld/topic/serverless-architecture)
+  - [Event-Driven Architecture](https://algorithmxlr8.io/hld/topic/event-driven-architecture)
+  - [CQRS](https://algorithmxlr8.io/hld/topic/cqrs)
+  - [Event Sourcing](https://algorithmxlr8.io/hld/topic/event-sourcing)
+  - [Peer-to-Peer (P2P) Architecture](https://algorithmxlr8.io/hld/topic/peer-to-peer-architecture)
+  - [Hexagonal Architecture](https://algorithmxlr8.io/hld/topic/hexagonal-architecture)
+  - [The Twelve-Factor App](https://algorithmxlr8.io/hld/topic/twelve-factor-app)
+  - [Modular Monolith](https://algorithmxlr8.io/hld/topic/modular-monolith)
+  - [Space-Based Architecture](https://algorithmxlr8.io/hld/topic/space-based-architecture)
+  - [Pipe-and-Filter Architecture](https://algorithmxlr8.io/hld/topic/pipe-and-filter-architecture)
+  - [Master-Worker Architecture](https://algorithmxlr8.io/hld/topic/master-worker-architecture)
+  - [Cell-Based Architecture](https://algorithmxlr8.io/hld/topic/cell-based-architecture)
+  - [Plugin Architecture](https://algorithmxlr8.io/hld/topic/plugin-architecture)
+  - [Edge Computing](https://algorithmxlr8.io/hld/topic/edge-computing)
+- **13. System Design Tradeoffs**
+  - [Vertical vs Horizontal Scaling](https://algorithmxlr8.io/hld/topic/vertical-vs-horizontal-scaling)
+  - [Concurrency vs Parallelism](https://algorithmxlr8.io/hld/topic/concurrency-vs-parallelism)
+  - [Long Polling vs WebSockets](https://algorithmxlr8.io/hld/topic/long-polling-vs-websockets)
+  - [Stateful vs Stateless Architecture](https://algorithmxlr8.io/hld/topic/stateful-vs-stateless-architecture)
+  - [Strong vs Eventual Consistency](https://algorithmxlr8.io/hld/topic/strong-vs-eventual-consistency)
+  - [Push vs Pull Architecture](https://algorithmxlr8.io/hld/topic/push-vs-pull-architecture)
+  - [Cost vs Performance Tradeoffs](https://algorithmxlr8.io/hld/topic/cost-vs-performance-tradeoffs)
+  - [Latency vs Consistency Tradeoffs](https://algorithmxlr8.io/hld/topic/latency-vs-consistency-tradeoffs)
+- **14. Storage Systems**
+  - [Object Storage](https://algorithmxlr8.io/hld/topic/object-storage)
+  - [File Storage](https://algorithmxlr8.io/hld/topic/file-storage)
+  - [Block Storage](https://algorithmxlr8.io/hld/topic/block-storage)
+  - [Distributed File Systems](https://algorithmxlr8.io/hld/topic/distributed-file-systems)
+  - [Data Durability and Replication](https://algorithmxlr8.io/hld/topic/data-durability-and-replication)
+  - [Data Archiving](https://algorithmxlr8.io/hld/topic/data-archiving)
+  - [Content-Addressable Storage](https://algorithmxlr8.io/hld/topic/content-addressable-storage)
+  - [Metadata Storage](https://algorithmxlr8.io/hld/topic/metadata-storage)
+  - [Erasure Coding](https://algorithmxlr8.io/hld/topic/erasure-coding)
+  - [Data Deduplication](https://algorithmxlr8.io/hld/topic/data-deduplication)
+  - [Storage Tiering (Hot vs Cold)](https://algorithmxlr8.io/hld/topic/storage-tiering)
+  - [Data Retention and Lifecycle Policies](https://algorithmxlr8.io/hld/topic/data-retention-and-lifecycle)
+  - [Immutable Storage](https://algorithmxlr8.io/hld/topic/immutable-storage)
+- **15. Messaging Systems**
+  - [Kafka for System Design](https://algorithmxlr8.io/hld/topic/kafka-for-system-design)
+  - [RabbitMQ vs SQS vs SNS vs Pulsar](https://algorithmxlr8.io/hld/topic/message-brokers-compared)
+  - [Message Acknowledgments](https://algorithmxlr8.io/hld/topic/message-acknowledgments)
+  - [Message Ordering](https://algorithmxlr8.io/hld/topic/message-ordering)
+  - [Message Retention](https://algorithmxlr8.io/hld/topic/message-retention)
+  - [Delayed Messages](https://algorithmxlr8.io/hld/topic/delayed-messages)
+  - [Message Batching](https://algorithmxlr8.io/hld/topic/message-batching)
+  - [Transactional Outbox Pattern](https://algorithmxlr8.io/hld/topic/transactional-outbox)
+  - [Inbox Pattern](https://algorithmxlr8.io/hld/topic/inbox-pattern)
+  - [Schema Registry and Schema Evolution](https://algorithmxlr8.io/hld/topic/schema-registry-and-evolution)
+  - [Fan-Out and Fan-In](https://algorithmxlr8.io/hld/topic/fan-out-and-fan-in)
+  - [Scatter-Gather and Aggregator](https://algorithmxlr8.io/hld/topic/scatter-gather-and-aggregator)
+  - [Routing Slip](https://algorithmxlr8.io/hld/topic/routing-slip)
+  - [Claim Check Pattern](https://algorithmxlr8.io/hld/topic/claim-check-pattern)
+  - [Command Message and Message Envelope](https://algorithmxlr8.io/hld/topic/command-message-and-envelope)
+- **16. Microservices Patterns**
+  - [Service Discovery](https://algorithmxlr8.io/hld/topic/service-discovery)
+  - [API Gateway Pattern](https://algorithmxlr8.io/hld/topic/api-gateway-pattern)
+  - [Backend for Frontend (BFF)](https://algorithmxlr8.io/hld/topic/backend-for-frontend)
+  - [Sidecar Pattern](https://algorithmxlr8.io/hld/topic/sidecar-pattern)
+  - [Circuit Breaker Pattern](https://algorithmxlr8.io/hld/topic/circuit-breaker-pattern)
+  - [Bulkhead Pattern](https://algorithmxlr8.io/hld/topic/bulkhead-pattern)
+  - [Strangler Fig Pattern](https://algorithmxlr8.io/hld/topic/strangler-fig-pattern)
+  - [Service Mesh](https://algorithmxlr8.io/hld/topic/service-mesh)
+  - [Distributed Configuration](https://algorithmxlr8.io/hld/topic/distributed-configuration)
+  - [Configuration Management](https://algorithmxlr8.io/hld/topic/configuration-management)
+  - [Service Decomposition](https://algorithmxlr8.io/hld/topic/service-decomposition)
+  - [Database per Service](https://algorithmxlr8.io/hld/topic/database-per-service)
+  - [Ambassador Pattern](https://algorithmxlr8.io/hld/topic/ambassador-pattern)
+  - [Graceful Degradation](https://algorithmxlr8.io/hld/topic/graceful-degradation)
+  - [Microservices Testing](https://algorithmxlr8.io/hld/topic/microservices-testing)
+- **17. API Infrastructure**
+  - [API Gateways](https://algorithmxlr8.io/hld/topic/api-gateways)
+  - [Rate Limiting](https://algorithmxlr8.io/hld/topic/rate-limiting)
+  - [Throttling vs Rate Limiting](https://algorithmxlr8.io/hld/topic/throttling-vs-rate-limiting)
+  - [Request Hedging](https://algorithmxlr8.io/hld/topic/request-hedging)
+- **18. Rate Limiting and Traffic Management**
+  - [API Quotas and Usage-Based Limits](https://algorithmxlr8.io/hld/topic/api-quotas)
+  - [Burst Traffic Handling](https://algorithmxlr8.io/hld/topic/burst-traffic-handling)
+  - [Concurrency Limits](https://algorithmxlr8.io/hld/topic/concurrency-limits)
+  - [Fair Queuing and Priority Queues](https://algorithmxlr8.io/hld/topic/fair-queuing-and-priority-queues)
+  - [Admission Control](https://algorithmxlr8.io/hld/topic/admission-control)
+  - [Traffic Shaping](https://algorithmxlr8.io/hld/topic/traffic-shaping)
+  - [Distributed Counters](https://algorithmxlr8.io/hld/topic/distributed-counters)
+- **19. Distributed Systems Fundamentals**
+  - [What is a Distributed System?](https://algorithmxlr8.io/hld/topic/what-is-a-distributed-system)
+  - [Distributed State](https://algorithmxlr8.io/hld/topic/distributed-state)
+  - [Anti-Entropy, Read Repair and Hinted Handoff](https://algorithmxlr8.io/hld/topic/anti-entropy-read-repair-hinted-handoff)
+- **20. Failure Handling**
+  - [Heartbeats](https://algorithmxlr8.io/hld/topic/heartbeats)
+  - [Handling Failures in Distributed Systems](https://algorithmxlr8.io/hld/topic/handling-failures-in-distributed-systems)
+  - [Failure Detection Mechanisms](https://algorithmxlr8.io/hld/topic/failure-detection-mechanisms)
+  - [Graceful Shutdown](https://algorithmxlr8.io/hld/topic/graceful-shutdown)
+- **21. High Availability and Disaster Recovery**
+  - [Active-Active vs Active-Passive](https://algorithmxlr8.io/hld/topic/active-active-vs-active-passive)
+  - [Hot, Warm and Cold Standby](https://algorithmxlr8.io/hld/topic/hot-warm-cold-standby)
+  - [Failover Strategies](https://algorithmxlr8.io/hld/topic/failover-strategies)
+  - [Disaster Recovery](https://algorithmxlr8.io/hld/topic/disaster-recovery)
+  - [RTO and RPO](https://algorithmxlr8.io/hld/topic/rto-and-rpo)
+  - [Backup and Point-in-Time Recovery](https://algorithmxlr8.io/hld/topic/backup-and-point-in-time-recovery)
+  - [Chaos Engineering and Fault Injection](https://algorithmxlr8.io/hld/topic/chaos-engineering)
+  - [Multi-AZ Deployment](https://algorithmxlr8.io/hld/topic/multi-az-deployment)
+- **22. Distributed Transactions**
+  - [Two-Phase Commit (2PC)](https://algorithmxlr8.io/hld/topic/two-phase-commit)
+  - [Three-Phase Commit (3PC)](https://algorithmxlr8.io/hld/topic/three-phase-commit)
+  - [SAGA Pattern](https://algorithmxlr8.io/hld/topic/saga-pattern)
+  - [ACID vs BASE](https://algorithmxlr8.io/hld/topic/acid-vs-base)
+- **23. Coordination and Consensus**
+  - [Consensus Algorithms Overview](https://algorithmxlr8.io/hld/topic/consensus-algorithms-overview)
+  - [Leader Election](https://algorithmxlr8.io/hld/topic/leader-election)
+  - [Gossip Protocol](https://algorithmxlr8.io/hld/topic/gossip-protocol)
+  - [Distributed Locking](https://algorithmxlr8.io/hld/topic/distributed-locking)
+  - [Byzantine Fault Tolerance](https://algorithmxlr8.io/hld/topic/byzantine-fault-tolerance)
+  - [Split-Brain Problem](https://algorithmxlr8.io/hld/topic/split-brain-problem)
+- **24. Time and Ordering**
+  - [Clock Skew](https://algorithmxlr8.io/hld/topic/clock-skew)
+  - [Vector Clocks](https://algorithmxlr8.io/hld/topic/vector-clocks)
+- **25. Indexing and Storage Engines**
+  - [Bloom Filters](https://algorithmxlr8.io/hld/topic/bloom-filters)
+  - [B-Trees and B+ Trees](https://algorithmxlr8.io/hld/topic/b-trees-and-b-plus-trees)
+  - [LSM Trees](https://algorithmxlr8.io/hld/topic/lsm-trees)
+  - [Write-Ahead Logging (WAL)](https://algorithmxlr8.io/hld/topic/write-ahead-logging)
+- **26. Data Structures for Scale**
+  - [Geohash](https://algorithmxlr8.io/hld/topic/geohash)
+  - [Quad Trees](https://algorithmxlr8.io/hld/topic/quad-trees)
+  - [R-Trees](https://algorithmxlr8.io/hld/topic/r-trees)
+  - [Skip Lists](https://algorithmxlr8.io/hld/topic/skip-lists)
+  - [Merkle Trees](https://algorithmxlr8.io/hld/topic/merkle-trees)
+  - [HyperLogLog](https://algorithmxlr8.io/hld/topic/hyperloglog)
+  - [Count-Min Sketch](https://algorithmxlr8.io/hld/topic/count-min-sketch)
+- **27. Observability**
+  - [Three Pillars of Observability](https://algorithmxlr8.io/hld/topic/three-pillars-of-observability)
+  - [Logging Best Practices](https://algorithmxlr8.io/hld/topic/logging-best-practices)
+  - [Log Aggregation](https://algorithmxlr8.io/hld/topic/log-aggregation)
+  - [Correlation IDs](https://algorithmxlr8.io/hld/topic/correlation-ids)
+  - [Metrics and Instrumentation](https://algorithmxlr8.io/hld/topic/metrics-and-instrumentation)
+  - [Alerting and Monitoring](https://algorithmxlr8.io/hld/topic/alerting-and-monitoring)
+  - [Dashboards and Runbooks](https://algorithmxlr8.io/hld/topic/dashboards-and-runbooks)
+  - [Distributed Tracing](https://algorithmxlr8.io/hld/topic/distributed-tracing)
+  - [SLOs, SLIs, SLAs](https://algorithmxlr8.io/hld/topic/slos-slis-slas)
+  - [Golden Signals, RED and USE Methods](https://algorithmxlr8.io/hld/topic/golden-signals-red-use)
+  - [Latency Percentiles and Tail Latency](https://algorithmxlr8.io/hld/topic/latency-percentiles-and-tail-latency)
+  - [Synthetic vs Real User Monitoring](https://algorithmxlr8.io/hld/topic/synthetic-vs-real-user-monitoring)
+- **28. Real-Time Systems**
+  - [Presence, Online Status and Typing Indicators](https://algorithmxlr8.io/hld/topic/presence-and-typing-indicators)
+  - [Chat Message Storage](https://algorithmxlr8.io/hld/topic/chat-message-storage)
+  - [Offline Message Delivery](https://algorithmxlr8.io/hld/topic/offline-message-delivery)
+  - [Connection Management](https://algorithmxlr8.io/hld/topic/connection-management)
+  - [Real-Time Leaderboards](https://algorithmxlr8.io/hld/topic/real-time-leaderboards)
+  - [Real-Time Collaboration](https://algorithmxlr8.io/hld/topic/real-time-collaboration)
+  - [Operational Transformation](https://algorithmxlr8.io/hld/topic/operational-transformation)
+  - [CRDTs (Conflict-Free Replicated Data Types)](https://algorithmxlr8.io/hld/topic/crdts)
+- **29. Search Systems**
+  - [Text Analysis (Tokenization, Stemming, Stop Words)](https://algorithmxlr8.io/hld/topic/text-analysis)
+  - [Relevance Scoring (TF-IDF, BM25)](https://algorithmxlr8.io/hld/topic/relevance-scoring)
+  - [Fuzzy Search](https://algorithmxlr8.io/hld/topic/fuzzy-search)
+  - [Autocomplete and Typeahead](https://algorithmxlr8.io/hld/topic/autocomplete-and-typeahead)
+  - [Faceted Search](https://algorithmxlr8.io/hld/topic/faceted-search)
+- **30. Content Delivery and Media**
+  - [Signed URLs and Signed Cookies](https://algorithmxlr8.io/hld/topic/signed-urls-and-cookies)
+  - [Image Optimization](https://algorithmxlr8.io/hld/topic/image-optimization)
+  - [Video Streaming (Adaptive Bitrate, HLS, DASH)](https://algorithmxlr8.io/hld/topic/video-streaming)
+- **31. Big Data Processing**
+  - [Batch vs Stream Processing](https://algorithmxlr8.io/hld/topic/batch-vs-stream-processing)
+  - [MapReduce](https://algorithmxlr8.io/hld/topic/mapreduce)
+  - [ETL Pipelines](https://algorithmxlr8.io/hld/topic/etl-pipelines)
+  - [Data Lakes](https://algorithmxlr8.io/hld/topic/data-lakes)
+  - [Data Warehousing](https://algorithmxlr8.io/hld/topic/data-warehousing)
+  - [Data Lakehouse](https://algorithmxlr8.io/hld/topic/data-lakehouse)
+  - [Lambda Architecture](https://algorithmxlr8.io/hld/topic/lambda-architecture)
+  - [Kappa Architecture](https://algorithmxlr8.io/hld/topic/kappa-architecture)
+  - [Streaming Engines](https://algorithmxlr8.io/hld/topic/streaming-engines)
+  - [Exactly-Once Processing Semantics](https://algorithmxlr8.io/hld/topic/exactly-once-processing-semantics)
+  - [OLTP vs OLAP](https://algorithmxlr8.io/hld/topic/oltp-vs-olap)
+  - [Windowing and Aggregation](https://algorithmxlr8.io/hld/topic/windowing-and-aggregation)
+  - [Data Lineage and Data Quality](https://algorithmxlr8.io/hld/topic/data-lineage-and-quality)
+  - [Event Analytics](https://algorithmxlr8.io/hld/topic/event-analytics)
+  - [Reservoir Sampling](https://algorithmxlr8.io/hld/topic/reservoir-sampling)
+- **32. Advanced Security**
+  - [SSL/TLS Deep Dive](https://algorithmxlr8.io/hld/topic/ssl-tls-deep-dive)
+  - [RBAC](https://algorithmxlr8.io/hld/topic/rbac)
+  - [Secrets Management](https://algorithmxlr8.io/hld/topic/secrets-management)
+  - [SAML](https://algorithmxlr8.io/hld/topic/saml)
+  - [Encryption at Rest and in Transit](https://algorithmxlr8.io/hld/topic/encryption-at-rest-and-in-transit)
+  - [Zero Trust Architecture](https://algorithmxlr8.io/hld/topic/zero-trust-architecture)
+  - [Principle of Least Privilege](https://algorithmxlr8.io/hld/topic/principle-of-least-privilege)
+  - [Token Rotation and Revocation](https://algorithmxlr8.io/hld/topic/token-rotation-and-revocation)
+  - [Common Web Attacks (SQL Injection, XSS, CSRF, SSRF)](https://algorithmxlr8.io/hld/topic/common-web-attacks)
+  - [DDoS Protection and WAF](https://algorithmxlr8.io/hld/topic/ddos-protection-and-waf)
+  - [Audit Logging](https://algorithmxlr8.io/hld/topic/audit-logging)
+  - [Data Masking and PII Protection](https://algorithmxlr8.io/hld/topic/data-masking-and-pii)
+  - [Threat Modeling](https://algorithmxlr8.io/hld/topic/threat-modeling)
+- **33. Domain-Driven Design**
+  - [What is Domain-Driven Design?](https://algorithmxlr8.io/hld/topic/what-is-domain-driven-design)
+  - [Bounded Contexts](https://algorithmxlr8.io/hld/topic/bounded-contexts)
+  - [Aggregates](https://algorithmxlr8.io/hld/topic/aggregates)
+  - [Domain Events](https://algorithmxlr8.io/hld/topic/domain-events)
+  - [Anti-Corruption Layer](https://algorithmxlr8.io/hld/topic/anti-corruption-layer)
+- **34. Multi-Tenancy**
+  - [Single-Tenant vs Multi-Tenant](https://algorithmxlr8.io/hld/topic/single-tenant-vs-multi-tenant)
+  - [Tenancy Data Models](https://algorithmxlr8.io/hld/topic/tenancy-data-models)
+  - [Tenant Identification and Context](https://algorithmxlr8.io/hld/topic/tenant-identification-and-context)
+  - [Tenant Isolation](https://algorithmxlr8.io/hld/topic/tenant-isolation)
+  - [Noisy Neighbor Problem](https://algorithmxlr8.io/hld/topic/noisy-neighbor-problem)
+  - [Tenant Quotas and Rate Limits](https://algorithmxlr8.io/hld/topic/tenant-quotas-and-rate-limits)
+  - [Tenant Configuration and Encryption](https://algorithmxlr8.io/hld/topic/tenant-configuration-and-encryption)
+  - [Tenant-Aware Caching and Sharding](https://algorithmxlr8.io/hld/topic/tenant-aware-caching-and-sharding)
+  - [Tenant Provisioning and Migration](https://algorithmxlr8.io/hld/topic/tenant-provisioning-and-migration)
+  - [Tenant Data Export and Deletion](https://algorithmxlr8.io/hld/topic/tenant-data-export-and-deletion)
+  - [Tenant-Level Monitoring](https://algorithmxlr8.io/hld/topic/tenant-monitoring)
+- **35. System Design Interview Preparation**
+  - [How to approach HLD interviews](https://algorithmxlr8.io/hld/topic/how-to-approach-hld-interviews)
+  - [Requirement Clarification and Assumptions](https://algorithmxlr8.io/hld/topic/requirement-clarification-and-assumptions)
+  - [Capacity Estimation](https://algorithmxlr8.io/hld/topic/capacity-estimation)
+  - [Bottleneck Identification](https://algorithmxlr8.io/hld/topic/bottleneck-identification)
+  - [Tradeoff Justification](https://algorithmxlr8.io/hld/topic/tradeoff-justification)
+  - [Common System Design Mistakes](https://algorithmxlr8.io/hld/topic/common-system-design-mistakes)
+  - [End-to-End Case Studies](https://algorithmxlr8.io/hld/topic/end-to-end-case-studies)
 
 ## 2. LLD (Low Level Design)
 
-```text
-LLD
-├── 1. LLD Introduction
-│   ├── What is Low Level Design (LLD)?
-│   ├── LLD vs HLD
-│   ├── LLD vs Machine Coding Round
-│   ├── Types of LLD Interviews
-│   ├── How LLD is evaluated in interviews
-│   ├── Functional Design vs Object-Oriented Design
-│   └── When NOT to use OOP
-├── 2. OOP Fundamentals
-│   ├── Classes
-│   ├── Objects
-│   ├── Access Modifiers
-│   ├── Encapsulation
-│   ├── Abstraction
-│   ├── Inheritance
-│   ├── Polymorphism
-│   ├── Interfaces
-│   ├── Abstract Classes
-│   ├── Enums
-│   ├── Constructors and Destructors
-│   ├── Static Members
-│   ├── Final Keyword
-│   ├── Object Lifecycle
-│   ├── Immutability
-│   ├── Value Objects vs Entities
-│   ├── DTOs (Data Transfer Objects)
-│   ├── Domain Models
-│   └── Anemic vs Rich Domain Model
-├── 3. Class Relationships
-│   ├── Association
-│   ├── Aggregation
-│   ├── Composition
-│   ├── Dependency
-│   ├── Realization
-│   └── Inheritance vs Composition (when to use what)
-├── 4. Design Principles
-│   ├── DRY (Don’t Repeat Yourself)
-│   ├── KISS (Keep It Simple, Stupid)
-│   ├── YAGNI (You Aren’t Gonna Need It)
-│   ├── Separation of Concerns
-│   ├── Law of Demeter
-│   ├── Coupling and Cohesion
-│   ├── Composing Objects Principle
-│   ├── Principle of Least Astonishment
-│   ├── Fail Fast Principle
-│   └── Convention over Configuration
-├── 5. SOLID Principles
-│   ├── Single Responsibility Principle (SRP)
-│   ├── Open/Closed Principle (OCP)
-│   ├── Liskov Substitution Principle (LSP)
-│   ├── Interface Segregation Principle (ISP)
-│   ├── Dependency Inversion Principle (DIP)
-│   ├── SOLID Violations (with real examples)
-│   ├── Refactoring to SOLID
-│   ├── Tradeoffs of SOLID
-│   └── Overengineering vs Good Design
-├── 6. UML Diagrams
-│   ├── UML Overview
-│   ├── Class Diagram
-│   ├── Use Case Diagram
-│   ├── Sequence Diagram
-│   ├── Activity Diagram
-│   ├── Object Diagram
-│   ├── State Diagram
-│   ├── Component Diagram
-│   └── UML for Interviews (time-bound usage)
-├── 7. Design Patterns Introduction
-│   ├── What are Design Patterns?
-│   ├── Why Design Patterns?
-│   ├── When NOT to use Design Patterns
-│   ├── Anti-Patterns
-│   └── Pattern Selection Guidelines
-├── 8. Creational Design Patterns
-│   ├── Singleton
-│   ├── Thread-safe Singleton
-│   ├── Factory Method
-│   ├── Abstract Factory
-│   ├── Builder
-│   ├── Prototype
-│   └── Object Pool
-├── 9. Structural Design Patterns
-│   ├── Adapter
-│   ├── Bridge
-│   ├── Composite
-│   ├── Decorator
-│   ├── Facade
-│   ├── Flyweight
-│   └── Proxy
-├── 10. Behavioral Design Patterns
-│   ├── Strategy
-│   ├── Observer
-│   ├── Command
-│   ├── Chain of Responsibility
-│   ├── State
-│   ├── Template Method
-│   ├── Iterator
-│   ├── Mediator
-│   ├── Visitor
-│   └── Memento
-├── 11. Architectural & Practical Patterns (LLD Scope)
-│   ├── MVC Pattern
-│   ├── MVVM Pattern
-│   ├── Repository Pattern
-│   ├── Specification Pattern
-│   ├── Layered Architecture
-│   ├── Middlewares
-│   ├── Request Context and Context Propagation
-│   ├── Controllers, Handlers and Services
-│   ├── Business Logic Layer (BLL)
-│   └── Unit of Work
-├── 12. Concurrency & Thread Safety (LLD Level)
-│   ├── Concurrency vs Parallelism
-│   ├── Thread Safety
-│   ├── Synchronization
-│   ├── Locks vs Semaphores
-│   ├── Deadlock, Livelock, Starvation
-│   ├── Immutable Objects in Concurrency
-│   ├── Producer Consumer Problem
-│   ├── Thread-safe Singleton
-│   ├── Concurrent Collections
-│   ├── Rate Limiter (Token Bucket / Leaky Bucket)
-│   ├── Processes vs Threads
-│   ├── Thread Pools and Executors
-│   ├── Read-Write Locks
-│   ├── Atomic Operations and CAS
-│   └── Memory Visibility
-├── 13. Error Handling & Reliability
-│   ├── Exception Handling Design
-│   ├── Checked vs Unchecked Exceptions
-│   ├── Retry Mechanisms
-│   ├── Idempotency
-│   ├── Timeouts
-│   ├── Circuit Breaker
-│   ├── Logging Design
-│   └── Monitoring Hooks
-├── 14. Dependency Management & Extensibility
-│   ├── Dependency Injection (DI)
-│   ├── Constructor vs Setter Injection
-│   ├── Manual DI vs Framework DI
-│   ├── Inversion of Control (IoC)
-│   ├── Designing for Extensibility
-│   └── Open for Extension, Closed for Modification
-├── 15. Clean Code for LLD
-│   ├── Naming Conventions
-│   ├── Function Design
-│   ├── Class Size and Responsibilities
-│   ├── Avoiding God Objects
-│   ├── Code Readability
-│   ├── Commenting Best Practices
-│   └── Unit Testing and Testability
-└── 16. LLD Interview Approach
-    ├── How to approach LLD problems
-    ├── Requirement Clarification
-    ├── Identifying Entities
-    ├── Identifying Relationships
-    ├── Applying Design Principles
-    ├── Choosing Design Patterns
-    ├── UML First vs Code First
-    └── Handling Follow-up Questions
-```
+- **1. LLD Introduction**
+  - [What is Low Level Design (LLD)?](https://algorithmxlr8.io/lld/what-is-lld)
+  - [LLD vs HLD](https://algorithmxlr8.io/lld/lld-vs-hld)
+  - [LLD vs Machine Coding Round](https://algorithmxlr8.io/lld/lld-vs-machine-coding)
+  - [Types of LLD Interviews](https://algorithmxlr8.io/lld/types-of-lld-interviews)
+  - [How LLD is evaluated in interviews](https://algorithmxlr8.io/lld/lld-evaluation-interviews)
+  - [Functional Design vs Object-Oriented Design](https://algorithmxlr8.io/lld/functional-vs-oop-design)
+  - [When NOT to use OOP](https://algorithmxlr8.io/lld/when-not-to-use-oop)
+- **2. OOP Fundamentals**
+  - [Classes](https://algorithmxlr8.io/lld/classes)
+  - [Objects](https://algorithmxlr8.io/lld/objects)
+  - [Access Modifiers](https://algorithmxlr8.io/lld/access-modifiers)
+  - [Encapsulation](https://algorithmxlr8.io/lld/encapsulation)
+  - [Abstraction](https://algorithmxlr8.io/lld/abstraction)
+  - [Inheritance](https://algorithmxlr8.io/lld/inheritance)
+  - [Polymorphism](https://algorithmxlr8.io/lld/polymorphism)
+  - [Interfaces](https://algorithmxlr8.io/lld/interfaces)
+  - [Abstract Classes](https://algorithmxlr8.io/lld/abstract-classes)
+  - [Enums](https://algorithmxlr8.io/lld/enums)
+  - [Constructors and Destructors](https://algorithmxlr8.io/lld/constructors-destructors)
+  - [Static Members](https://algorithmxlr8.io/lld/static-members)
+  - [Final Keyword](https://algorithmxlr8.io/lld/final-keyword)
+  - [Object Lifecycle](https://algorithmxlr8.io/lld/object-lifecycle)
+  - [Immutability](https://algorithmxlr8.io/lld/immutability)
+  - [Value Objects vs Entities](https://algorithmxlr8.io/lld/value-objects-vs-entities)
+  - [DTOs (Data Transfer Objects)](https://algorithmxlr8.io/lld/dtos)
+  - [Domain Models](https://algorithmxlr8.io/lld/domain-models)
+  - [Anemic vs Rich Domain Model](https://algorithmxlr8.io/lld/anemic-vs-rich-domain-model)
+- **3. Class Relationships**
+  - [Association](https://algorithmxlr8.io/lld/association)
+  - [Aggregation](https://algorithmxlr8.io/lld/aggregation)
+  - [Composition](https://algorithmxlr8.io/lld/composition)
+  - [Dependency](https://algorithmxlr8.io/lld/dependency)
+  - [Realization](https://algorithmxlr8.io/lld/realization)
+  - [Inheritance vs Composition (when to use what)](https://algorithmxlr8.io/lld/inheritance-vs-composition)
+- **4. Design Principles**
+  - [DRY (Don’t Repeat Yourself)](https://algorithmxlr8.io/lld/dry)
+  - [KISS (Keep It Simple, Stupid)](https://algorithmxlr8.io/lld/kiss)
+  - [YAGNI (You Aren’t Gonna Need It)](https://algorithmxlr8.io/lld/yagni)
+  - [Separation of Concerns](https://algorithmxlr8.io/lld/separation-of-concerns)
+  - [Law of Demeter](https://algorithmxlr8.io/lld/law-of-demeter)
+  - [Coupling and Cohesion](https://algorithmxlr8.io/lld/coupling-and-cohesion)
+  - [Composing Objects Principle](https://algorithmxlr8.io/lld/composing-objects-principle)
+  - [Principle of Least Astonishment](https://algorithmxlr8.io/lld/principle-of-least-astonishment)
+  - [Fail Fast Principle](https://algorithmxlr8.io/lld/fail-fast-principle)
+  - [Convention over Configuration](https://algorithmxlr8.io/lld/convention-over-configuration)
+- **5. SOLID Principles**
+  - [Single Responsibility Principle (SRP)](https://algorithmxlr8.io/lld/srp)
+  - [Open/Closed Principle (OCP)](https://algorithmxlr8.io/lld/ocp)
+  - [Liskov Substitution Principle (LSP)](https://algorithmxlr8.io/lld/lsp)
+  - [Interface Segregation Principle (ISP)](https://algorithmxlr8.io/lld/isp)
+  - [Dependency Inversion Principle (DIP)](https://algorithmxlr8.io/lld/dip)
+  - [SOLID Violations (with real examples)](https://algorithmxlr8.io/lld/solid-violations)
+  - [Refactoring to SOLID](https://algorithmxlr8.io/lld/refactoring-to-solid)
+  - [Tradeoffs of SOLID](https://algorithmxlr8.io/lld/solid-tradeoffs)
+  - [Overengineering vs Good Design](https://algorithmxlr8.io/lld/overengineering-vs-good-design)
+- **6. UML Diagrams**
+  - [UML Overview](https://algorithmxlr8.io/lld/uml-overview)
+  - [Class Diagram](https://algorithmxlr8.io/lld/class-diagram)
+  - [Use Case Diagram](https://algorithmxlr8.io/lld/use-case-diagram)
+  - [Sequence Diagram](https://algorithmxlr8.io/lld/sequence-diagram)
+  - [Activity Diagram](https://algorithmxlr8.io/lld/activity-diagram)
+  - [Object Diagram](https://algorithmxlr8.io/lld/object-diagram)
+  - [State Diagram](https://algorithmxlr8.io/lld/state-diagram)
+  - [Component Diagram](https://algorithmxlr8.io/lld/component-diagram)
+  - [UML for Interviews (time-bound usage)](https://algorithmxlr8.io/lld/uml-for-interviews)
+- **7. Design Patterns Introduction**
+  - [What are Design Patterns?](https://algorithmxlr8.io/lld/what-are-design-patterns)
+  - [Why Design Patterns?](https://algorithmxlr8.io/lld/why-design-patterns)
+  - [When NOT to use Design Patterns](https://algorithmxlr8.io/lld/when-not-to-use-design-patterns)
+  - [Anti-Patterns](https://algorithmxlr8.io/lld/anti-patterns)
+  - [Pattern Selection Guidelines](https://algorithmxlr8.io/lld/pattern-selection-guidelines)
+- **8. Creational Design Patterns**
+  - [Singleton](https://algorithmxlr8.io/lld/singleton)
+  - [Thread-safe Singleton](https://algorithmxlr8.io/lld/thread-safe-singleton)
+  - [Factory Method](https://algorithmxlr8.io/lld/factory-method)
+  - [Abstract Factory](https://algorithmxlr8.io/lld/abstract-factory)
+  - [Builder](https://algorithmxlr8.io/lld/builder)
+  - [Prototype](https://algorithmxlr8.io/lld/prototype)
+  - [Object Pool](https://algorithmxlr8.io/lld/object-pool)
+- **9. Structural Design Patterns**
+  - [Adapter](https://algorithmxlr8.io/lld/adapter)
+  - [Bridge](https://algorithmxlr8.io/lld/bridge)
+  - [Composite](https://algorithmxlr8.io/lld/composite)
+  - [Decorator](https://algorithmxlr8.io/lld/decorator)
+  - [Facade](https://algorithmxlr8.io/lld/facade)
+  - [Flyweight](https://algorithmxlr8.io/lld/flyweight)
+  - [Proxy](https://algorithmxlr8.io/lld/proxy)
+- **10. Behavioral Design Patterns**
+  - [Strategy](https://algorithmxlr8.io/lld/strategy)
+  - [Observer](https://algorithmxlr8.io/lld/observer)
+  - [Command](https://algorithmxlr8.io/lld/command)
+  - [Chain of Responsibility](https://algorithmxlr8.io/lld/chain-of-responsibility)
+  - [State](https://algorithmxlr8.io/lld/state)
+  - [Template Method](https://algorithmxlr8.io/lld/template-method)
+  - [Iterator](https://algorithmxlr8.io/lld/iterator)
+  - [Mediator](https://algorithmxlr8.io/lld/mediator)
+  - [Visitor](https://algorithmxlr8.io/lld/visitor)
+  - [Memento](https://algorithmxlr8.io/lld/memento)
+- **11. Architectural & Practical Patterns (LLD Scope)**
+  - [MVC Pattern](https://algorithmxlr8.io/lld/mvc-pattern)
+  - [MVVM Pattern](https://algorithmxlr8.io/lld/mvvm-pattern)
+  - [Repository Pattern](https://algorithmxlr8.io/lld/repository-pattern)
+  - [Specification Pattern](https://algorithmxlr8.io/lld/specification-pattern)
+  - [Layered Architecture](https://algorithmxlr8.io/lld/layered-architecture)
+  - [Middlewares](https://algorithmxlr8.io/lld/middlewares)
+  - [Request Context and Context Propagation](https://algorithmxlr8.io/lld/request-context)
+  - [Controllers, Handlers and Services](https://algorithmxlr8.io/lld/controllers-handlers-and-services)
+  - [Business Logic Layer (BLL)](https://algorithmxlr8.io/lld/business-logic-layer)
+  - [Unit of Work](https://algorithmxlr8.io/lld/unit-of-work)
+- **12. Concurrency & Thread Safety (LLD Level)**
+  - [Concurrency vs Parallelism](https://algorithmxlr8.io/lld/concurrency-vs-parallelism)
+  - [Thread Safety](https://algorithmxlr8.io/lld/thread-safety)
+  - [Synchronization](https://algorithmxlr8.io/lld/synchronization)
+  - [Locks vs Semaphores](https://algorithmxlr8.io/lld/locks-vs-semaphores)
+  - [Deadlock, Livelock, Starvation](https://algorithmxlr8.io/lld/deadlock-livelock-starvation)
+  - [Immutable Objects in Concurrency](https://algorithmxlr8.io/lld/immutable-objects-concurrency)
+  - [Producer Consumer Problem](https://algorithmxlr8.io/lld/producer-consumer-problem)
+  - [Thread-safe Singleton](https://algorithmxlr8.io/lld/thread-safe-singleton)
+  - [Concurrent Collections](https://algorithmxlr8.io/lld/concurrent-collections)
+  - [Rate Limiter (Token Bucket / Leaky Bucket)](https://algorithmxlr8.io/lld/rate-limiter)
+  - [Processes vs Threads](https://algorithmxlr8.io/lld/processes-vs-threads)
+  - [Thread Pools and Executors](https://algorithmxlr8.io/lld/thread-pools-and-executors)
+  - [Read-Write Locks](https://algorithmxlr8.io/lld/read-write-locks)
+  - [Atomic Operations and CAS](https://algorithmxlr8.io/lld/atomic-operations-and-cas)
+  - [Memory Visibility](https://algorithmxlr8.io/lld/memory-visibility)
+- **13. Error Handling & Reliability**
+  - [Exception Handling Design](https://algorithmxlr8.io/lld/exception-handling-design)
+  - [Checked vs Unchecked Exceptions](https://algorithmxlr8.io/lld/checked-vs-unchecked-exceptions)
+  - [Retry Mechanisms](https://algorithmxlr8.io/lld/retry-mechanisms)
+  - [Idempotency](https://algorithmxlr8.io/lld/idempotency)
+  - [Timeouts](https://algorithmxlr8.io/lld/timeouts)
+  - [Circuit Breaker](https://algorithmxlr8.io/lld/circuit-breaker)
+  - [Logging Design](https://algorithmxlr8.io/lld/logging-design)
+  - [Monitoring Hooks](https://algorithmxlr8.io/lld/monitoring-hooks)
+- **14. Dependency Management & Extensibility**
+  - [Dependency Injection (DI)](https://algorithmxlr8.io/lld/dependency-injection)
+  - [Constructor vs Setter Injection](https://algorithmxlr8.io/lld/constructor-vs-setter-injection)
+  - [Manual DI vs Framework DI](https://algorithmxlr8.io/lld/manual-di-vs-framework-di)
+  - [Inversion of Control (IoC)](https://algorithmxlr8.io/lld/inversion-of-control)
+  - [Designing for Extensibility](https://algorithmxlr8.io/lld/designing-for-extensibility)
+  - [Open for Extension, Closed for Modification](https://algorithmxlr8.io/lld/open-closed-extensibility)
+- **15. Clean Code for LLD**
+  - [Naming Conventions](https://algorithmxlr8.io/lld/naming-conventions)
+  - [Function Design](https://algorithmxlr8.io/lld/function-design)
+  - [Class Size and Responsibilities](https://algorithmxlr8.io/lld/class-size-responsibilities)
+  - [Avoiding God Objects](https://algorithmxlr8.io/lld/avoiding-god-objects)
+  - [Code Readability](https://algorithmxlr8.io/lld/code-readability)
+  - [Commenting Best Practices](https://algorithmxlr8.io/lld/commenting-best-practices)
+  - [Unit Testing and Testability](https://algorithmxlr8.io/lld/unit-testing-and-testability)
+- **16. LLD Interview Approach**
+  - [How to approach LLD problems](https://algorithmxlr8.io/lld/approach-lld-problems)
+  - [Requirement Clarification](https://algorithmxlr8.io/lld/requirement-clarification)
+  - [Identifying Entities](https://algorithmxlr8.io/lld/identifying-entities)
+  - [Identifying Relationships](https://algorithmxlr8.io/lld/identifying-relationships)
+  - [Applying Design Principles](https://algorithmxlr8.io/lld/applying-design-principles)
+  - [Choosing Design Patterns](https://algorithmxlr8.io/lld/choosing-design-patterns)
+  - [UML First vs Code First](https://algorithmxlr8.io/lld/uml-vs-code-first)
+  - [Handling Follow-up Questions](https://algorithmxlr8.io/lld/handling-follow-up-questions)
 
 ## 3. HLD Problems
 
-```text
-HLD Problems
-├── Social Media Systems
-│   ├── Design Instagram
-│   ├── Design Facebook News Feed
-│   ├── Design TikTok
-│   ├── Design Reddit
-│   └── Design Tinder
-├── Basic Systems
-│   ├── Design URL Shortener
-│   └── Design Pastebin
-├── Location-Based Services
-│   ├── Design Airbnb
-│   ├── Design Food Delivery Service
-│   ├── Design Uber
-│   └── Design Google Maps
-├── E-commerce & Marketplace
-│   ├── Design Amazon
-│   ├── Design Shopify
-│   ├── Design Flash Sale
-│   ├── Design Online Auction System
-│   └── Design Movie Booking System
-├── Distributed Infrastructure
-│   ├── Design Load Balancer
-│   ├── Design API Gateway
-│   ├── Design Rate Limiter
-│   ├── Design Key-Value Store
-│   ├── Design Distributed Cache
-│   ├── Design CDN
-│   ├── Design Object Storage like S3
-│   ├── Design Messaging Queue
-│   ├── Design Time Series Database
-│   └── Design Locking Service
-├── Payment & Financial Systems
-│   ├── Design Payment System
-│   ├── Design Digital Wallet
-│   └── Design Stock Exchange
-├── Specialized Systems
-│   ├── Design LeetCode
-│   ├── Design Calendar System
-│   └── Design Online Chess
-├── Media Streaming & Delivery
-│   ├── Design Spotify
-│   ├── Design YouTube
-│   ├── Design Netflix
-│   ├── Design Google Drive
-│   ├── Design Gmail
-│   └── Design Twitch
-├── Counting & Ranking Systems
-│   ├── Design Likes Counting System
-│   ├── Design Real Time Leaderboard
-│   └── Design Top K
-├── Search & Aggregation Systems
-│   ├── Design Search Autocomplete
-│   ├── Design News Aggregator
-│   ├── Design Web Crawler
-│   ├── Design Google Search
-│   └── Design Ad Click Aggregator
-├── Asynchronous Systems
-│   ├── Design Notification Service
-│   ├── Design Job Scheduler
-│   ├── Design CI/CD Pipeline
-│   └── Design Monitoring and Alerting System
-└── Real-Time Communication
-    ├── Design WhatsApp
-    ├── Design Slack
-    ├── Design Live Comments
-    ├── Design Google Docs
-    └── Design Zoom
-```
+- **Social Media Systems**
+  - [Design Instagram](https://algorithmxlr8.io/hld-problems/design-instagram)
+  - [Design Facebook News Feed](https://algorithmxlr8.io/hld-problems/design-facebook-news-feed)
+  - [Design TikTok](https://algorithmxlr8.io/hld-problems/design-tiktok)
+  - [Design Reddit](https://algorithmxlr8.io/hld-problems/design-reddit)
+  - [Design Tinder](https://algorithmxlr8.io/hld-problems/design-tinder)
+- **Basic Systems**
+  - [Design URL Shortener](https://algorithmxlr8.io/hld-problems/design-url-shortener)
+  - [Design Pastebin](https://algorithmxlr8.io/hld-problems/design-pastebin)
+- **Location-Based Services**
+  - [Design Airbnb](https://algorithmxlr8.io/hld-problems/design-airbnb)
+  - [Design Food Delivery Service](https://algorithmxlr8.io/hld-problems/design-food-delivery-service)
+  - [Design Uber](https://algorithmxlr8.io/hld-problems/design-uber)
+  - [Design Google Maps](https://algorithmxlr8.io/hld-problems/design-google-maps)
+- **E-commerce & Marketplace**
+  - [Design Amazon](https://algorithmxlr8.io/hld-problems/design-amazon)
+  - [Design Shopify](https://algorithmxlr8.io/hld-problems/design-shopify)
+  - [Design Flash Sale](https://algorithmxlr8.io/hld-problems/design-flash-sale)
+  - [Design Online Auction System](https://algorithmxlr8.io/hld-problems/design-online-auction-system)
+  - [Design Movie Booking System](https://algorithmxlr8.io/hld-problems/design-movie-booking-system)
+- **Distributed Infrastructure**
+  - [Design Load Balancer](https://algorithmxlr8.io/hld-problems/design-load-balancer)
+  - [Design API Gateway](https://algorithmxlr8.io/hld-problems/design-api-gateway)
+  - [Design Rate Limiter](https://algorithmxlr8.io/hld-problems/design-rate-limiter)
+  - [Design Key-Value Store](https://algorithmxlr8.io/hld-problems/design-key-value-store)
+  - [Design Distributed Cache](https://algorithmxlr8.io/hld-problems/design-distributed-cache)
+  - [Design CDN](https://algorithmxlr8.io/hld-problems/design-cdn)
+  - [Design Object Storage like S3](https://algorithmxlr8.io/hld-problems/design-object-storage-s3)
+  - [Design Messaging Queue](https://algorithmxlr8.io/hld-problems/design-messaging-queue)
+  - [Design Time Series Database](https://algorithmxlr8.io/hld-problems/design-time-series-database)
+  - [Design Locking Service](https://algorithmxlr8.io/hld-problems/design-locking-service)
+- **Payment & Financial Systems**
+  - [Design Payment System](https://algorithmxlr8.io/hld-problems/design-payment-system)
+  - [Design Digital Wallet](https://algorithmxlr8.io/hld-problems/design-digital-wallet)
+  - [Design Stock Exchange](https://algorithmxlr8.io/hld-problems/design-stock-exchange)
+- **Specialized Systems**
+  - [Design LeetCode](https://algorithmxlr8.io/hld-problems/design-leetcode)
+  - [Design Calendar System](https://algorithmxlr8.io/hld-problems/design-calendar-system)
+  - [Design Online Chess](https://algorithmxlr8.io/hld-problems/design-online-chess)
+- **Media Streaming & Delivery**
+  - [Design Spotify](https://algorithmxlr8.io/hld-problems/design-spotify)
+  - [Design YouTube](https://algorithmxlr8.io/hld-problems/design-youtube)
+  - [Design Netflix](https://algorithmxlr8.io/hld-problems/design-netflix)
+  - [Design Google Drive](https://algorithmxlr8.io/hld-problems/design-google-drive)
+  - [Design Gmail](https://algorithmxlr8.io/hld-problems/design-gmail)
+  - [Design Twitch](https://algorithmxlr8.io/hld-problems/design-twitch)
+- **Counting & Ranking Systems**
+  - [Design Likes Counting System](https://algorithmxlr8.io/hld-problems/design-likes-counting-system)
+  - [Design Real Time Leaderboard](https://algorithmxlr8.io/hld-problems/design-real-time-leaderboard)
+  - [Design Top K](https://algorithmxlr8.io/hld-problems/design-top-k)
+- **Search & Aggregation Systems**
+  - [Design Search Autocomplete](https://algorithmxlr8.io/hld-problems/design-search-autocomplete)
+  - [Design News Aggregator](https://algorithmxlr8.io/hld-problems/design-news-aggregator)
+  - [Design Web Crawler](https://algorithmxlr8.io/hld-problems/design-web-crawler)
+  - [Design Google Search](https://algorithmxlr8.io/hld-problems/design-google-search)
+  - [Design Ad Click Aggregator](https://algorithmxlr8.io/hld-problems/design-ad-click-aggregator)
+- **Asynchronous Systems**
+  - [Design Notification Service](https://algorithmxlr8.io/hld-problems/design-notification-service)
+  - [Design Job Scheduler](https://algorithmxlr8.io/hld-problems/design-job-scheduler)
+  - [Design CI/CD Pipeline](https://algorithmxlr8.io/hld-problems/design-ci-cd-pipeline)
+  - [Design Monitoring and Alerting System](https://algorithmxlr8.io/hld-problems/design-monitoring-alerting-system)
+- **Real-Time Communication**
+  - [Design WhatsApp](https://algorithmxlr8.io/hld-problems/design-whatsapp)
+  - [Design Slack](https://algorithmxlr8.io/hld-problems/design-slack)
+  - [Design Live Comments](https://algorithmxlr8.io/hld-problems/design-live-comments)
+  - [Design Google Docs](https://algorithmxlr8.io/hld-problems/design-google-docs)
+  - [Design Zoom](https://algorithmxlr8.io/hld-problems/design-zoom)
 
 ## 4. LLD Problems
 
-```text
-LLD Problems
-├── OOD Interview Guide
-│   ├── Object-Oriented Design Interview
-│   └── Framework for the OOD Interview
-├── E-commerce & Financial Systems
-│   ├── Online Shopping Service
-│   ├── Online Auction System
-│   ├── Online Stock Brokerage System
-│   ├── Digital Wallet System
-│   └── Splitwise
-├── Infrastructure & Design Patterns
-│   ├── Logging Framework
-│   └── Pub-Sub System
-├── Streaming & On-demand Services
-│   ├── Music Streaming Service
-│   ├── Food Delivery Service
-│   └── Ride Sharing Service
-├── Booking & Management Systems
-│   ├── Movie Ticket Booking System
-│   ├── Concert Ticketing System
-│   ├── Hotel Management System
-│   ├── Car Rental System
-│   ├── Airline Management System
-│   ├── Course Registration System
-│   ├── Library Management System
-│   ├── Restaurant Management System
-│   └── Task Management System
-├── Classic Machine Coding
-│   ├── Parking Lot
-│   ├── ATM
-│   ├── Elevator System
-│   ├── Vending Machine
-│   ├── Coffee Vending Machine
-│   ├── Traffic Signal
-│   └── LRU Cache
-├── Game Design
-│   ├── Chess Game
-│   ├── Snake and Ladder
-│   └── Tic-Tac-Toe
-└── Social & Content Platforms
-    ├── LinkedIn
-    ├── Social Networking Service
-    ├── Stack Overflow
-    └── Cricinfo
-```
+- **OOD Interview Guide**
+  - [Object-Oriented Design Interview](https://algorithmxlr8.io/lld-problems/object-oriented-design-interview)
+  - [Framework for the OOD Interview](https://algorithmxlr8.io/lld-problems/framework-for-ood-interview)
+- **E-commerce & Financial Systems**
+  - [Online Shopping Service](https://algorithmxlr8.io/lld-problems/online-shopping-service)
+  - [Online Auction System](https://algorithmxlr8.io/lld-problems/online-auction-system)
+  - [Online Stock Brokerage System](https://algorithmxlr8.io/lld-problems/online-stock-brokerage-system)
+  - [Digital Wallet System](https://algorithmxlr8.io/lld-problems/digital-wallet-system)
+  - [Splitwise](https://algorithmxlr8.io/lld-problems/splitwise)
+- **Infrastructure & Design Patterns**
+  - [Logging Framework](https://algorithmxlr8.io/lld-problems/logging-framework)
+  - [Pub-Sub System](https://algorithmxlr8.io/lld-problems/pub-sub-system)
+- **Streaming & On-demand Services**
+  - [Music Streaming Service](https://algorithmxlr8.io/lld-problems/music-streaming-service)
+  - [Food Delivery Service](https://algorithmxlr8.io/lld-problems/food-delivery-service)
+  - [Ride Sharing Service](https://algorithmxlr8.io/lld-problems/ride-sharing-service)
+- **Booking & Management Systems**
+  - [Movie Ticket Booking System](https://algorithmxlr8.io/lld-problems/movie-ticket-booking-system)
+  - [Concert Ticketing System](https://algorithmxlr8.io/lld-problems/concert-ticketing-system)
+  - [Hotel Management System](https://algorithmxlr8.io/lld-problems/hotel-management-system)
+  - [Car Rental System](https://algorithmxlr8.io/lld-problems/car-rental-system)
+  - [Airline Management System](https://algorithmxlr8.io/lld-problems/airline-management-system)
+  - [Course Registration System](https://algorithmxlr8.io/lld-problems/course-registration-system)
+  - [Library Management System](https://algorithmxlr8.io/lld-problems/library-management-system)
+  - [Restaurant Management System](https://algorithmxlr8.io/lld-problems/restaurant-management-system)
+  - [Task Management System](https://algorithmxlr8.io/lld-problems/task-management-system)
+- **Classic Machine Coding**
+  - [Parking Lot](https://algorithmxlr8.io/lld-problems/parking-lot)
+  - [ATM](https://algorithmxlr8.io/lld-problems/atm)
+  - [Elevator System](https://algorithmxlr8.io/lld-problems/elevator-system)
+  - [Vending Machine](https://algorithmxlr8.io/lld-problems/vending-machine)
+  - [Coffee Vending Machine](https://algorithmxlr8.io/lld-problems/coffee-vending-machine)
+  - [Traffic Signal](https://algorithmxlr8.io/lld-problems/traffic-signal)
+  - [LRU Cache](https://algorithmxlr8.io/lld-problems/lru-cache)
+- **Game Design**
+  - [Chess Game](https://algorithmxlr8.io/lld-problems/chess-game)
+  - [Snake and Ladder](https://algorithmxlr8.io/lld-problems/snake-and-ladder)
+  - [Tic-Tac-Toe](https://algorithmxlr8.io/lld-problems/tic-tac-toe)
+- **Social & Content Platforms**
+  - [LinkedIn](https://algorithmxlr8.io/lld-problems/linkedin)
+  - [Social Networking Service](https://algorithmxlr8.io/lld-problems/social-networking-service)
+  - [Stack Overflow](https://algorithmxlr8.io/lld-problems/stack-overflow)
+  - [Cricinfo](https://algorithmxlr8.io/lld-problems/cricinfo)
 
 ## 5. Frontend System Design
 
-```text
-Frontend System Design
-├── Module 1: Foundations
-│   ├── What Is Frontend System Design
-│   ├── Frontend vs Backend System Design Interviews
-│   ├── How Frontend System Design Interviews Are Evaluated
-│   ├── The RADIO Framework
-│   ├── Clarifying Questions to Ask First
-│   ├── Defining the Scope of a UI Feature
-│   ├── Functional and Non Functional Requirements for UI
-│   ├── Device, Network and Browser Constraints
-│   ├── Drawing Component Trees and Data Flow
-│   ├── Client vs Server Responsibilities
-│   ├── Choosing Between SPA and MPA
-│   ├── Designing the Client Data Model
-│   ├── Designing the Interface Between Client and Server
-│   ├── Estimating Data Size and Payloads on the Client
-│   ├── Thinking in Trade Offs on the Frontend
-│   ├── Common Mistakes in Frontend Design Rounds
-│   └── Time Management in a 45 Minute Round
-├── Module 2: Browser Internals
-│   ├── How a Browser Loads a Page
-│   ├── Browser Process Model and Site Isolation
-│   ├── HTML Parsing and the Preload Scanner
-│   ├── CSSOM and Render Blocking CSS
-│   ├── Parser Blocking Scripts, async and defer
-│   ├── Critical Rendering Path
-│   ├── Reflow vs Repaint and Layout Thrashing
-│   ├── GPU Compositing Layers
-│   ├── The JavaScript Engine, JIT and Hidden Classes
-│   ├── Event Loop, Microtasks and requestAnimationFrame
-│   ├── The Main Thread and Long Tasks
-│   ├── requestIdleCallback and Scheduling Work
-│   ├── Web Workers and OffscreenCanvas
-│   ├── Shadow DOM and Custom Elements
-│   ├── Memory Leaks and Garbage Collection in SPAs
-│   ├── Back Forward Cache
-│   └── Browser DevTools Performance Panel
-├── Module 3: Rendering Patterns
-│   ├── How Client Side Rendering Works
-│   ├── How Server Side Rendering Works
-│   ├── Static Site Generation at Build Time
-│   ├── Incremental Static Regeneration
-│   ├── CSR vs SSR vs SSG vs ISR
-│   ├── Virtual DOM and Reconciliation
-│   ├── Fine Grained Reactivity and Signals
-│   ├── Hydration, Partial and Progressive Hydration
-│   ├── Hydration Mismatch and How to Avoid It
-│   ├── Streaming SSR and Suspense
-│   ├── Islands Architecture
-│   ├── React Server Components
-│   ├── Server Actions and Form Mutations
-│   ├── Resumability
-│   ├── Edge Rendering
-│   ├── Prerendering and Speculation Rules
-│   ├── SEO and Rendering Choices
-│   ├── Rendering Above the Fold First
-│   ├── Skeletons, Placeholders and Loading States
-│   └── Choosing a Rendering Pattern per Page
-├── Module 4: Component Architecture
-│   ├── Thinking in Components
-│   ├── Props vs State vs Context
-│   ├── Component API Design
-│   ├── Composition over Inheritance in UI
-│   ├── Controlled vs Uncontrolled Components
-│   ├── Lifting State and Prop Drilling
-│   ├── Container, Presentational and Hooks Patterns
-│   ├── Custom Hooks for Shared Logic
-│   ├── Render Props and Higher Order Components
-│   ├── Compound and Headless Components
-│   ├── Slots and Children Patterns
-│   ├── Polymorphic Components
-│   ├── Error Boundaries
-│   ├── Portals for Modals and Tooltips
-│   ├── Building Reusable Form Components
-│   ├── Dependency Injection in Frontend
-│   ├── Plugin Architecture for UI
-│   ├── Layered Frontend Architecture
-│   ├── Folder Structure and Feature Sliced Design
-│   └── Frontend Monorepos
-├── Module 5: State Management
-│   ├── Local, Global, Server, URL and Form State
-│   ├── Choosing a State Management Approach
-│   ├── Avoiding Unnecessary Global State
-│   ├── Flux and Unidirectional Data Flow
-│   ├── Redux Store Design
-│   ├── Normalized Client Store
-│   ├── Derived State and Selectors
-│   ├── Immutable Updates
-│   ├── Atomic State Management
-│   ├── Proxy Based Reactive State
-│   ├── State Machines for UI
-│   ├── Server State Caching and Stale While Revalidate
-│   ├── Query Keys and Cache Invalidation
-│   ├── Optimistic Updates and Rollback
-│   ├── URL as State
-│   ├── Form State and Validation
-│   ├── Undo and Redo
-│   ├── Persisting State Across Reloads
-│   ├── State Hydration from the Server
-│   └── Cross Tab State Sync
-├── Module 6: Client Side Data Fetching
-│   ├── Fetch API vs Axios
-│   ├── Designing a Client API Layer
-│   ├── Typed API Contracts on the Client
-│   ├── REST vs GraphQL from the Client
-│   ├── GraphQL Client Caching
-│   ├── Fragments and Colocated Queries
-│   ├── Backend for Frontend
-│   ├── Loading, Error and Empty States
-│   ├── Parallel and Dependent Requests
-│   ├── Request Waterfalls
-│   ├── Request Deduplication, Cancellation and Retry
-│   ├── Batching Requests
-│   ├── Offset vs Cursor Pagination and Infinite Scroll
-│   ├── Route and Data Prefetching
-│   ├── Handling Slow and Flaky Networks
-│   └── Working with Blobs and Streams
-├── Module 7: Browser Storage and Offline
-│   ├── Cookies vs localStorage vs IndexedDB vs Cache API
-│   ├── Cookies in Depth
-│   ├── localStorage and sessionStorage Limits
-│   ├── IndexedDB Design and Transactions
-│   ├── Origin Private File System
-│   ├── Storage Quotas and Eviction
-│   ├── Service Worker Lifecycle
-│   ├── Service Worker Routing and Precaching
-│   ├── Cache API in Practice
-│   ├── Caching Strategies
-│   ├── Progressive Web Apps
-│   ├── Web App Manifest and Installability
-│   ├── Web Push Notifications
-│   ├── Background Sync
-│   ├── Detecting Online and Offline State
-│   ├── Queueing Actions While Offline
-│   └── Offline First and Sync Conflicts
-├── Module 8: Performance
-│   ├── Core Web Vitals
-│   ├── Measuring Performance with Lighthouse
-│   ├── Time to First Byte and First Contentful Paint
-│   ├── Largest Contentful Paint Optimization
-│   ├── Interaction to Next Paint Optimization
-│   ├── Cumulative Layout Shift Fixes
-│   ├── Perceived Performance
-│   ├── Performance Budgets
-│   ├── Bundle Analysis and Reducing JavaScript
-│   ├── Code Splitting, Lazy Loading and Tree Shaking
-│   ├── Resource Hints
-│   ├── Critical CSS
-│   ├── Image Optimization
-│   ├── Lazy Loading Images and Iframes
-│   ├── Video and Media Optimization
-│   ├── Font Loading
-│   ├── Third Party Script Impact
-│   ├── Breaking Up Long Tasks
-│   ├── Debounce and Throttle
-│   ├── List Virtualization
-│   ├── Memoization and Avoiding Re-renders
-│   ├── React Profiler and Render Performance
-│   ├── Animation Performance
-│   └── Performance on Low End Devices
-├── Module 9: Build and Asset Delivery
-│   ├── How Bundlers Work
-│   ├── ES Modules vs CommonJS
-│   ├── Module Resolution and Path Aliases
-│   ├── Transpiling with Babel and SWC
-│   ├── Polyfills and Browser Targets
-│   ├── Differential Loading for Modern Browsers
-│   ├── Minification and Dead Code Elimination
-│   ├── Vite and Native ESM Dev Servers
-│   ├── Asset Pipelines for CSS and Images
-│   ├── Environment Variables in Frontend Builds
-│   ├── Content Hashing and Cache Busting
-│   ├── Caching Immutable Assets vs HTML
-│   ├── Compression with Gzip and Brotli
-│   ├── Source Maps
-│   ├── Build Performance and Caching
-│   ├── Deploying a Static Frontend
-│   └── Preview Deployments
-├── Module 10: Micro Frontends
-│   ├── Micro Frontends vs Monolith Frontend
-│   ├── When to Use Micro Frontends
-│   ├── Splitting a Frontend by Domain
-│   ├── Build Time Integration
-│   ├── Runtime Integration with Module Federation
-│   ├── Iframe Based Integration
-│   ├── Web Components as Integration Layer
-│   ├── Server Side Composition
-│   ├── App Shell for Micro Frontends
-│   ├── Shared Dependencies and Routing
-│   ├── Communication Between Micro Frontends
-│   ├── Shared Design System Across Teams
-│   ├── Shared Authentication and Session
-│   ├── Independent Deployments and Versioning
-│   ├── Performance Cost of Micro Frontends
-│   ├── Testing Micro Frontends
-│   └── Migrating a Monolith to Micro Frontends
-├── Module 11: Design Systems and Styling
-│   ├── What Is a Design System
-│   ├── Design Tokens, Theming and Dark Mode
-│   ├── Spacing, Typography and Layout Scales
-│   ├── Building a Component Library
-│   ├── Documenting Components with Storybook
-│   ├── Component Library Versioning
-│   ├── Adopting a Design System Across Teams
-│   ├── CSS Architecture
-│   ├── CSS Specificity and the Cascade
-│   ├── Cascade Layers and Scoping
-│   ├── BEM and Naming Conventions
-│   ├── CSS Modules
-│   ├── CSS in JS and Its Runtime Cost
-│   ├── Utility First CSS
-│   ├── Flexbox and Grid Layout Systems
-│   ├── Responsive Design and Container Queries
-│   ├── Icons, SVG Sprites and Icon Fonts
-│   └── Motion and Animation Guidelines
-├── Module 12: Accessibility and i18n
-│   ├── WCAG Guidelines for Engineers
-│   ├── Semantic HTML and ARIA
-│   ├── Accessible Names and Labels
-│   ├── Keyboard Navigation and Focus Management
-│   ├── Accessible Forms and Error Messages
-│   ├── Accessible Modals, Menus and Tabs
-│   ├── Live Regions for Dynamic Content
-│   ├── Color Contrast and Visual Accessibility
-│   ├── Reduced Motion and User Preferences
-│   ├── Screen Reader Testing
-│   ├── Automated Accessibility Testing
-│   ├── Internationalization, Plurals and RTL
-│   ├── Translation Keys and Message Formats
-│   ├── Date, Time and Number Formatting
-│   ├── Time Zones in the UI
-│   ├── Translating Dynamic Content
-│   ├── Fonts and Layout for Many Languages
-│   └── Locale Based Bundle Loading
-├── Module 13: Frontend Security
-│   ├── Same Origin Policy
-│   ├── CORS from the Browser
-│   ├── XSS and Sanitization
-│   ├── DOM Based XSS and Dangerous Sinks
-│   ├── Trusted Types
-│   ├── Content Security Policy
-│   ├── Security Headers for Frontends
-│   ├── CSRF and SameSite Cookies
-│   ├── Secure Cookie Flags
-│   ├── Clickjacking and iframe Sandboxing
-│   ├── postMessage Security
-│   ├── Open Redirects
-│   ├── Storing Tokens on the Client
-│   ├── Session Handling in SPAs
-│   ├── PKCE Auth Flow in SPAs
-│   ├── Secrets That Must Never Ship to the Client
-│   ├── Client Side Input Validation Limits
-│   ├── Third Party Script Risks
-│   ├── Subresource Integrity and npm Supply Chain
-│   └── Dependency Audits and Lockfiles
-└── Module 14: Real Time UI
-    ├── Polling vs Long Polling vs SSE vs WebSocket on the Client
-    ├── Designing a Real Time Client Layer
-    ├── WebSocket Client, Reconnect and Heartbeat
-    ├── Shared Workers for One Connection Across Tabs
-    ├── Message Ordering and Deduplication on the Client
-    ├── Offline Queue for Real Time Messages
-    ├── Syncing Real Time Data with the Client Store
-    ├── Throttling High Frequency Updates
-    ├── Optimistic UI with Conflicts
-    ├── Presence and Typing Indicators
-    ├── Read Receipts and Delivery States
-    ├── Live Cursors
-    ├── Collaborative Editing with OT vs CRDT
-    ├── Real Time Notifications in the UI
-    ├── Live Feeds and New Content Banners
-    ├── Real Time Charts and Tickers
-    └── WebRTC Basics for the Frontend
-```
+- **Module 1: Foundations**
+  - [What Is Frontend System Design](https://algorithmxlr8.io/frontend-system-design/topic/what-is-frontend-system-design)
+  - [Frontend vs Backend System Design Interviews](https://algorithmxlr8.io/frontend-system-design/topic/frontend-vs-backend-system-design-interviews)
+  - [How Frontend System Design Interviews Are Evaluated](https://algorithmxlr8.io/frontend-system-design/topic/how-frontend-system-design-interviews-are-evaluated)
+  - [The RADIO Framework](https://algorithmxlr8.io/frontend-system-design/topic/the-radio-framework)
+  - [Clarifying Questions to Ask First](https://algorithmxlr8.io/frontend-system-design/topic/clarifying-questions-to-ask-first)
+  - [Defining the Scope of a UI Feature](https://algorithmxlr8.io/frontend-system-design/topic/defining-the-scope-of-a-ui-feature)
+  - [Functional and Non Functional Requirements for UI](https://algorithmxlr8.io/frontend-system-design/topic/functional-and-non-functional-requirements-for-ui)
+  - [Device, Network and Browser Constraints](https://algorithmxlr8.io/frontend-system-design/topic/device-network-and-browser-constraints)
+  - [Drawing Component Trees and Data Flow](https://algorithmxlr8.io/frontend-system-design/topic/drawing-component-trees-and-data-flow)
+  - [Client vs Server Responsibilities](https://algorithmxlr8.io/frontend-system-design/topic/client-vs-server-responsibilities)
+  - [Choosing Between SPA and MPA](https://algorithmxlr8.io/frontend-system-design/topic/choosing-between-spa-and-mpa)
+  - [Designing the Client Data Model](https://algorithmxlr8.io/frontend-system-design/topic/designing-the-client-data-model)
+  - [Designing the Interface Between Client and Server](https://algorithmxlr8.io/frontend-system-design/topic/designing-the-interface-between-client-and-server)
+  - [Estimating Data Size and Payloads on the Client](https://algorithmxlr8.io/frontend-system-design/topic/estimating-data-size-and-payloads-on-the-client)
+  - [Thinking in Trade Offs on the Frontend](https://algorithmxlr8.io/frontend-system-design/topic/thinking-in-trade-offs-on-the-frontend)
+  - [Common Mistakes in Frontend Design Rounds](https://algorithmxlr8.io/frontend-system-design/topic/common-mistakes-in-frontend-design-rounds)
+  - [Time Management in a 45 Minute Round](https://algorithmxlr8.io/frontend-system-design/topic/time-management-in-a-45-minute-round)
+- **Module 2: Browser Internals**
+  - [How a Browser Loads a Page](https://algorithmxlr8.io/frontend-system-design/topic/how-a-browser-loads-a-page)
+  - [Browser Process Model and Site Isolation](https://algorithmxlr8.io/frontend-system-design/topic/browser-process-model-and-site-isolation)
+  - [HTML Parsing and the Preload Scanner](https://algorithmxlr8.io/frontend-system-design/topic/html-parsing-and-the-preload-scanner)
+  - [CSSOM and Render Blocking CSS](https://algorithmxlr8.io/frontend-system-design/topic/cssom-and-render-blocking-css)
+  - [Parser Blocking Scripts, async and defer](https://algorithmxlr8.io/frontend-system-design/topic/parser-blocking-scripts-async-and-defer)
+  - [Critical Rendering Path](https://algorithmxlr8.io/frontend-system-design/topic/critical-rendering-path)
+  - [Reflow vs Repaint and Layout Thrashing](https://algorithmxlr8.io/frontend-system-design/topic/reflow-vs-repaint-and-layout-thrashing)
+  - [GPU Compositing Layers](https://algorithmxlr8.io/frontend-system-design/topic/gpu-compositing-layers)
+  - [The JavaScript Engine, JIT and Hidden Classes](https://algorithmxlr8.io/frontend-system-design/topic/the-javascript-engine-jit-and-hidden-classes)
+  - [Event Loop, Microtasks and requestAnimationFrame](https://algorithmxlr8.io/frontend-system-design/topic/event-loop-microtasks-and-requestanimationframe)
+  - [The Main Thread and Long Tasks](https://algorithmxlr8.io/frontend-system-design/topic/the-main-thread-and-long-tasks)
+  - [requestIdleCallback and Scheduling Work](https://algorithmxlr8.io/frontend-system-design/topic/requestidlecallback-and-scheduling-work)
+  - [Web Workers and OffscreenCanvas](https://algorithmxlr8.io/frontend-system-design/topic/web-workers-and-offscreencanvas)
+  - [Shadow DOM and Custom Elements](https://algorithmxlr8.io/frontend-system-design/topic/shadow-dom-and-custom-elements)
+  - [Memory Leaks and Garbage Collection in SPAs](https://algorithmxlr8.io/frontend-system-design/topic/memory-leaks-and-garbage-collection-in-spas)
+  - [Back Forward Cache](https://algorithmxlr8.io/frontend-system-design/topic/back-forward-cache)
+  - [Browser DevTools Performance Panel](https://algorithmxlr8.io/frontend-system-design/topic/browser-devtools-performance-panel)
+- **Module 3: Rendering Patterns**
+  - [How Client Side Rendering Works](https://algorithmxlr8.io/frontend-system-design/topic/how-client-side-rendering-works)
+  - [How Server Side Rendering Works](https://algorithmxlr8.io/frontend-system-design/topic/how-server-side-rendering-works)
+  - [Static Site Generation at Build Time](https://algorithmxlr8.io/frontend-system-design/topic/static-site-generation-at-build-time)
+  - [Incremental Static Regeneration](https://algorithmxlr8.io/frontend-system-design/topic/incremental-static-regeneration)
+  - [CSR vs SSR vs SSG vs ISR](https://algorithmxlr8.io/frontend-system-design/topic/csr-vs-ssr-vs-ssg-vs-isr)
+  - [Virtual DOM and Reconciliation](https://algorithmxlr8.io/frontend-system-design/topic/virtual-dom-and-reconciliation)
+  - [Fine Grained Reactivity and Signals](https://algorithmxlr8.io/frontend-system-design/topic/fine-grained-reactivity-and-signals)
+  - [Hydration, Partial and Progressive Hydration](https://algorithmxlr8.io/frontend-system-design/topic/hydration-partial-and-progressive-hydration)
+  - [Hydration Mismatch and How to Avoid It](https://algorithmxlr8.io/frontend-system-design/topic/hydration-mismatch-and-how-to-avoid-it)
+  - [Streaming SSR and Suspense](https://algorithmxlr8.io/frontend-system-design/topic/streaming-ssr-and-suspense)
+  - [Islands Architecture](https://algorithmxlr8.io/frontend-system-design/topic/islands-architecture)
+  - [React Server Components](https://algorithmxlr8.io/frontend-system-design/topic/react-server-components)
+  - [Server Actions and Form Mutations](https://algorithmxlr8.io/frontend-system-design/topic/server-actions-and-form-mutations)
+  - [Resumability](https://algorithmxlr8.io/frontend-system-design/topic/resumability)
+  - [Edge Rendering](https://algorithmxlr8.io/frontend-system-design/topic/edge-rendering)
+  - [Prerendering and Speculation Rules](https://algorithmxlr8.io/frontend-system-design/topic/prerendering-and-speculation-rules)
+  - [SEO and Rendering Choices](https://algorithmxlr8.io/frontend-system-design/topic/seo-and-rendering-choices)
+  - [Rendering Above the Fold First](https://algorithmxlr8.io/frontend-system-design/topic/rendering-above-the-fold-first)
+  - [Skeletons, Placeholders and Loading States](https://algorithmxlr8.io/frontend-system-design/topic/skeletons-placeholders-and-loading-states)
+  - [Choosing a Rendering Pattern per Page](https://algorithmxlr8.io/frontend-system-design/topic/choosing-a-rendering-pattern-per-page)
+- **Module 4: Component Architecture**
+  - [Thinking in Components](https://algorithmxlr8.io/frontend-system-design/topic/thinking-in-components)
+  - [Props vs State vs Context](https://algorithmxlr8.io/frontend-system-design/topic/props-vs-state-vs-context)
+  - [Component API Design](https://algorithmxlr8.io/frontend-system-design/topic/component-api-design)
+  - [Composition over Inheritance in UI](https://algorithmxlr8.io/frontend-system-design/topic/composition-over-inheritance-in-ui)
+  - [Controlled vs Uncontrolled Components](https://algorithmxlr8.io/frontend-system-design/topic/controlled-vs-uncontrolled-components)
+  - [Lifting State and Prop Drilling](https://algorithmxlr8.io/frontend-system-design/topic/lifting-state-and-prop-drilling)
+  - [Container, Presentational and Hooks Patterns](https://algorithmxlr8.io/frontend-system-design/topic/container-presentational-and-hooks-patterns)
+  - [Custom Hooks for Shared Logic](https://algorithmxlr8.io/frontend-system-design/topic/custom-hooks-for-shared-logic)
+  - [Render Props and Higher Order Components](https://algorithmxlr8.io/frontend-system-design/topic/render-props-and-higher-order-components)
+  - [Compound and Headless Components](https://algorithmxlr8.io/frontend-system-design/topic/compound-and-headless-components)
+  - [Slots and Children Patterns](https://algorithmxlr8.io/frontend-system-design/topic/slots-and-children-patterns)
+  - [Polymorphic Components](https://algorithmxlr8.io/frontend-system-design/topic/polymorphic-components)
+  - [Error Boundaries](https://algorithmxlr8.io/frontend-system-design/topic/error-boundaries)
+  - [Portals for Modals and Tooltips](https://algorithmxlr8.io/frontend-system-design/topic/portals-for-modals-and-tooltips)
+  - [Building Reusable Form Components](https://algorithmxlr8.io/frontend-system-design/topic/building-reusable-form-components)
+  - [Dependency Injection in Frontend](https://algorithmxlr8.io/frontend-system-design/topic/dependency-injection-in-frontend)
+  - [Plugin Architecture for UI](https://algorithmxlr8.io/frontend-system-design/topic/plugin-architecture-for-ui)
+  - [Layered Frontend Architecture](https://algorithmxlr8.io/frontend-system-design/topic/layered-frontend-architecture)
+  - [Folder Structure and Feature Sliced Design](https://algorithmxlr8.io/frontend-system-design/topic/folder-structure-and-feature-sliced-design)
+  - [Frontend Monorepos](https://algorithmxlr8.io/frontend-system-design/topic/frontend-monorepos)
+- **Module 5: State Management**
+  - [Local, Global, Server, URL and Form State](https://algorithmxlr8.io/frontend-system-design/topic/local-global-server-url-and-form-state)
+  - [Choosing a State Management Approach](https://algorithmxlr8.io/frontend-system-design/topic/choosing-a-state-management-approach)
+  - [Avoiding Unnecessary Global State](https://algorithmxlr8.io/frontend-system-design/topic/avoiding-unnecessary-global-state)
+  - [Flux and Unidirectional Data Flow](https://algorithmxlr8.io/frontend-system-design/topic/flux-and-unidirectional-data-flow)
+  - [Redux Store Design](https://algorithmxlr8.io/frontend-system-design/topic/redux-store-design)
+  - [Normalized Client Store](https://algorithmxlr8.io/frontend-system-design/topic/normalized-client-store)
+  - [Derived State and Selectors](https://algorithmxlr8.io/frontend-system-design/topic/derived-state-and-selectors)
+  - [Immutable Updates](https://algorithmxlr8.io/frontend-system-design/topic/immutable-updates)
+  - [Atomic State Management](https://algorithmxlr8.io/frontend-system-design/topic/atomic-state-management)
+  - [Proxy Based Reactive State](https://algorithmxlr8.io/frontend-system-design/topic/proxy-based-reactive-state)
+  - [State Machines for UI](https://algorithmxlr8.io/frontend-system-design/topic/state-machines-for-ui)
+  - [Server State Caching and Stale While Revalidate](https://algorithmxlr8.io/frontend-system-design/topic/server-state-caching-and-stale-while-revalidate)
+  - [Query Keys and Cache Invalidation](https://algorithmxlr8.io/frontend-system-design/topic/query-keys-and-cache-invalidation)
+  - [Optimistic Updates and Rollback](https://algorithmxlr8.io/frontend-system-design/topic/optimistic-updates-and-rollback)
+  - [URL as State](https://algorithmxlr8.io/frontend-system-design/topic/url-as-state)
+  - [Form State and Validation](https://algorithmxlr8.io/frontend-system-design/topic/form-state-and-validation)
+  - [Undo and Redo](https://algorithmxlr8.io/frontend-system-design/topic/undo-and-redo)
+  - [Persisting State Across Reloads](https://algorithmxlr8.io/frontend-system-design/topic/persisting-state-across-reloads)
+  - [State Hydration from the Server](https://algorithmxlr8.io/frontend-system-design/topic/state-hydration-from-the-server)
+  - [Cross Tab State Sync](https://algorithmxlr8.io/frontend-system-design/topic/cross-tab-state-sync)
+- **Module 6: Client Side Data Fetching**
+  - [Fetch API vs Axios](https://algorithmxlr8.io/frontend-system-design/topic/fetch-api-vs-axios)
+  - [Designing a Client API Layer](https://algorithmxlr8.io/frontend-system-design/topic/designing-a-client-api-layer)
+  - [Typed API Contracts on the Client](https://algorithmxlr8.io/frontend-system-design/topic/typed-api-contracts-on-the-client)
+  - [REST vs GraphQL from the Client](https://algorithmxlr8.io/frontend-system-design/topic/rest-vs-graphql-from-the-client)
+  - [GraphQL Client Caching](https://algorithmxlr8.io/frontend-system-design/topic/graphql-client-caching)
+  - [Fragments and Colocated Queries](https://algorithmxlr8.io/frontend-system-design/topic/fragments-and-colocated-queries)
+  - [Backend for Frontend](https://algorithmxlr8.io/frontend-system-design/topic/backend-for-frontend)
+  - [Loading, Error and Empty States](https://algorithmxlr8.io/frontend-system-design/topic/loading-error-and-empty-states)
+  - [Parallel and Dependent Requests](https://algorithmxlr8.io/frontend-system-design/topic/parallel-and-dependent-requests)
+  - [Request Waterfalls](https://algorithmxlr8.io/frontend-system-design/topic/request-waterfalls)
+  - [Request Deduplication, Cancellation and Retry](https://algorithmxlr8.io/frontend-system-design/topic/request-deduplication-cancellation-and-retry)
+  - [Batching Requests](https://algorithmxlr8.io/frontend-system-design/topic/batching-requests)
+  - [Offset vs Cursor Pagination and Infinite Scroll](https://algorithmxlr8.io/frontend-system-design/topic/offset-vs-cursor-pagination-and-infinite-scroll)
+  - [Route and Data Prefetching](https://algorithmxlr8.io/frontend-system-design/topic/route-and-data-prefetching)
+  - [Handling Slow and Flaky Networks](https://algorithmxlr8.io/frontend-system-design/topic/handling-slow-and-flaky-networks)
+  - [Working with Blobs and Streams](https://algorithmxlr8.io/frontend-system-design/topic/working-with-blobs-and-streams)
+- **Module 7: Browser Storage and Offline**
+  - [Cookies vs localStorage vs IndexedDB vs Cache API](https://algorithmxlr8.io/frontend-system-design/topic/cookies-vs-localstorage-vs-indexeddb-vs-cache-api)
+  - [Cookies in Depth](https://algorithmxlr8.io/frontend-system-design/topic/cookies-in-depth)
+  - [localStorage and sessionStorage Limits](https://algorithmxlr8.io/frontend-system-design/topic/localstorage-and-sessionstorage-limits)
+  - [IndexedDB Design and Transactions](https://algorithmxlr8.io/frontend-system-design/topic/indexeddb-design-and-transactions)
+  - [Origin Private File System](https://algorithmxlr8.io/frontend-system-design/topic/origin-private-file-system)
+  - [Storage Quotas and Eviction](https://algorithmxlr8.io/frontend-system-design/topic/storage-quotas-and-eviction)
+  - [Service Worker Lifecycle](https://algorithmxlr8.io/frontend-system-design/topic/service-worker-lifecycle)
+  - [Service Worker Routing and Precaching](https://algorithmxlr8.io/frontend-system-design/topic/service-worker-routing-and-precaching)
+  - [Cache API in Practice](https://algorithmxlr8.io/frontend-system-design/topic/cache-api-in-practice)
+  - [Caching Strategies](https://algorithmxlr8.io/frontend-system-design/topic/caching-strategies)
+  - [Progressive Web Apps](https://algorithmxlr8.io/frontend-system-design/topic/progressive-web-apps)
+  - [Web App Manifest and Installability](https://algorithmxlr8.io/frontend-system-design/topic/web-app-manifest-and-installability)
+  - [Web Push Notifications](https://algorithmxlr8.io/frontend-system-design/topic/web-push-notifications)
+  - [Background Sync](https://algorithmxlr8.io/frontend-system-design/topic/background-sync)
+  - [Detecting Online and Offline State](https://algorithmxlr8.io/frontend-system-design/topic/detecting-online-and-offline-state)
+  - [Queueing Actions While Offline](https://algorithmxlr8.io/frontend-system-design/topic/queueing-actions-while-offline)
+  - [Offline First and Sync Conflicts](https://algorithmxlr8.io/frontend-system-design/topic/offline-first-and-sync-conflicts)
+- **Module 8: Performance**
+  - [Core Web Vitals](https://algorithmxlr8.io/frontend-system-design/topic/core-web-vitals)
+  - [Measuring Performance with Lighthouse](https://algorithmxlr8.io/frontend-system-design/topic/measuring-performance-with-lighthouse)
+  - [Time to First Byte and First Contentful Paint](https://algorithmxlr8.io/frontend-system-design/topic/time-to-first-byte-and-first-contentful-paint)
+  - [Largest Contentful Paint Optimization](https://algorithmxlr8.io/frontend-system-design/topic/largest-contentful-paint-optimization)
+  - [Interaction to Next Paint Optimization](https://algorithmxlr8.io/frontend-system-design/topic/interaction-to-next-paint-optimization)
+  - [Cumulative Layout Shift Fixes](https://algorithmxlr8.io/frontend-system-design/topic/cumulative-layout-shift-fixes)
+  - [Perceived Performance](https://algorithmxlr8.io/frontend-system-design/topic/perceived-performance)
+  - [Performance Budgets](https://algorithmxlr8.io/frontend-system-design/topic/performance-budgets)
+  - [Bundle Analysis and Reducing JavaScript](https://algorithmxlr8.io/frontend-system-design/topic/bundle-analysis-and-reducing-javascript)
+  - [Code Splitting, Lazy Loading and Tree Shaking](https://algorithmxlr8.io/frontend-system-design/topic/code-splitting-lazy-loading-and-tree-shaking)
+  - [Resource Hints](https://algorithmxlr8.io/frontend-system-design/topic/resource-hints)
+  - [Critical CSS](https://algorithmxlr8.io/frontend-system-design/topic/critical-css)
+  - [Image Optimization](https://algorithmxlr8.io/frontend-system-design/topic/image-optimization)
+  - [Lazy Loading Images and Iframes](https://algorithmxlr8.io/frontend-system-design/topic/lazy-loading-images-and-iframes)
+  - [Video and Media Optimization](https://algorithmxlr8.io/frontend-system-design/topic/video-and-media-optimization)
+  - [Font Loading](https://algorithmxlr8.io/frontend-system-design/topic/font-loading)
+  - [Third Party Script Impact](https://algorithmxlr8.io/frontend-system-design/topic/third-party-script-impact)
+  - [Breaking Up Long Tasks](https://algorithmxlr8.io/frontend-system-design/topic/breaking-up-long-tasks)
+  - [Debounce and Throttle](https://algorithmxlr8.io/frontend-system-design/topic/debounce-and-throttle)
+  - [List Virtualization](https://algorithmxlr8.io/frontend-system-design/topic/list-virtualization)
+  - [Memoization and Avoiding Re-renders](https://algorithmxlr8.io/frontend-system-design/topic/memoization-and-avoiding-re-renders)
+  - [React Profiler and Render Performance](https://algorithmxlr8.io/frontend-system-design/topic/react-profiler-and-render-performance)
+  - [Animation Performance](https://algorithmxlr8.io/frontend-system-design/topic/animation-performance)
+  - [Performance on Low End Devices](https://algorithmxlr8.io/frontend-system-design/topic/performance-on-low-end-devices)
+- **Module 9: Build and Asset Delivery**
+  - [How Bundlers Work](https://algorithmxlr8.io/frontend-system-design/topic/how-bundlers-work)
+  - [ES Modules vs CommonJS](https://algorithmxlr8.io/frontend-system-design/topic/es-modules-vs-commonjs)
+  - [Module Resolution and Path Aliases](https://algorithmxlr8.io/frontend-system-design/topic/module-resolution-and-path-aliases)
+  - [Transpiling with Babel and SWC](https://algorithmxlr8.io/frontend-system-design/topic/transpiling-with-babel-and-swc)
+  - [Polyfills and Browser Targets](https://algorithmxlr8.io/frontend-system-design/topic/polyfills-and-browser-targets)
+  - [Differential Loading for Modern Browsers](https://algorithmxlr8.io/frontend-system-design/topic/differential-loading-for-modern-browsers)
+  - [Minification and Dead Code Elimination](https://algorithmxlr8.io/frontend-system-design/topic/minification-and-dead-code-elimination)
+  - [Vite and Native ESM Dev Servers](https://algorithmxlr8.io/frontend-system-design/topic/vite-and-native-esm-dev-servers)
+  - [Asset Pipelines for CSS and Images](https://algorithmxlr8.io/frontend-system-design/topic/asset-pipelines-for-css-and-images)
+  - [Environment Variables in Frontend Builds](https://algorithmxlr8.io/frontend-system-design/topic/environment-variables-in-frontend-builds)
+  - [Content Hashing and Cache Busting](https://algorithmxlr8.io/frontend-system-design/topic/content-hashing-and-cache-busting)
+  - [Caching Immutable Assets vs HTML](https://algorithmxlr8.io/frontend-system-design/topic/caching-immutable-assets-vs-html)
+  - [Compression with Gzip and Brotli](https://algorithmxlr8.io/frontend-system-design/topic/compression-with-gzip-and-brotli)
+  - [Source Maps](https://algorithmxlr8.io/frontend-system-design/topic/source-maps)
+  - [Build Performance and Caching](https://algorithmxlr8.io/frontend-system-design/topic/build-performance-and-caching)
+  - [Deploying a Static Frontend](https://algorithmxlr8.io/frontend-system-design/topic/deploying-a-static-frontend)
+  - [Preview Deployments](https://algorithmxlr8.io/frontend-system-design/topic/preview-deployments)
+- **Module 10: Micro Frontends**
+  - [Micro Frontends vs Monolith Frontend](https://algorithmxlr8.io/frontend-system-design/topic/micro-frontends-vs-monolith-frontend)
+  - [When to Use Micro Frontends](https://algorithmxlr8.io/frontend-system-design/topic/when-to-use-micro-frontends)
+  - [Splitting a Frontend by Domain](https://algorithmxlr8.io/frontend-system-design/topic/splitting-a-frontend-by-domain)
+  - [Build Time Integration](https://algorithmxlr8.io/frontend-system-design/topic/build-time-integration)
+  - [Runtime Integration with Module Federation](https://algorithmxlr8.io/frontend-system-design/topic/runtime-integration-with-module-federation)
+  - [Iframe Based Integration](https://algorithmxlr8.io/frontend-system-design/topic/iframe-based-integration)
+  - [Web Components as Integration Layer](https://algorithmxlr8.io/frontend-system-design/topic/web-components-as-integration-layer)
+  - [Server Side Composition](https://algorithmxlr8.io/frontend-system-design/topic/server-side-composition)
+  - [App Shell for Micro Frontends](https://algorithmxlr8.io/frontend-system-design/topic/app-shell-for-micro-frontends)
+  - [Shared Dependencies and Routing](https://algorithmxlr8.io/frontend-system-design/topic/shared-dependencies-and-routing)
+  - [Communication Between Micro Frontends](https://algorithmxlr8.io/frontend-system-design/topic/communication-between-micro-frontends)
+  - [Shared Design System Across Teams](https://algorithmxlr8.io/frontend-system-design/topic/shared-design-system-across-teams)
+  - [Shared Authentication and Session](https://algorithmxlr8.io/frontend-system-design/topic/shared-authentication-and-session)
+  - [Independent Deployments and Versioning](https://algorithmxlr8.io/frontend-system-design/topic/independent-deployments-and-versioning)
+  - [Performance Cost of Micro Frontends](https://algorithmxlr8.io/frontend-system-design/topic/performance-cost-of-micro-frontends)
+  - [Testing Micro Frontends](https://algorithmxlr8.io/frontend-system-design/topic/testing-micro-frontends)
+  - [Migrating a Monolith to Micro Frontends](https://algorithmxlr8.io/frontend-system-design/topic/migrating-a-monolith-to-micro-frontends)
+- **Module 11: Design Systems and Styling**
+  - [What Is a Design System](https://algorithmxlr8.io/frontend-system-design/topic/what-is-a-design-system)
+  - [Design Tokens, Theming and Dark Mode](https://algorithmxlr8.io/frontend-system-design/topic/design-tokens-theming-and-dark-mode)
+  - [Spacing, Typography and Layout Scales](https://algorithmxlr8.io/frontend-system-design/topic/spacing-typography-and-layout-scales)
+  - [Building a Component Library](https://algorithmxlr8.io/frontend-system-design/topic/building-a-component-library)
+  - [Documenting Components with Storybook](https://algorithmxlr8.io/frontend-system-design/topic/documenting-components-with-storybook)
+  - [Component Library Versioning](https://algorithmxlr8.io/frontend-system-design/topic/component-library-versioning)
+  - [Adopting a Design System Across Teams](https://algorithmxlr8.io/frontend-system-design/topic/adopting-a-design-system-across-teams)
+  - [CSS Architecture](https://algorithmxlr8.io/frontend-system-design/topic/css-architecture)
+  - [CSS Specificity and the Cascade](https://algorithmxlr8.io/frontend-system-design/topic/css-specificity-and-the-cascade)
+  - [Cascade Layers and Scoping](https://algorithmxlr8.io/frontend-system-design/topic/cascade-layers-and-scoping)
+  - [BEM and Naming Conventions](https://algorithmxlr8.io/frontend-system-design/topic/bem-and-naming-conventions)
+  - [CSS Modules](https://algorithmxlr8.io/frontend-system-design/topic/css-modules)
+  - [CSS in JS and Its Runtime Cost](https://algorithmxlr8.io/frontend-system-design/topic/css-in-js-and-its-runtime-cost)
+  - [Utility First CSS](https://algorithmxlr8.io/frontend-system-design/topic/utility-first-css)
+  - [Flexbox and Grid Layout Systems](https://algorithmxlr8.io/frontend-system-design/topic/flexbox-and-grid-layout-systems)
+  - [Responsive Design and Container Queries](https://algorithmxlr8.io/frontend-system-design/topic/responsive-design-and-container-queries)
+  - [Icons, SVG Sprites and Icon Fonts](https://algorithmxlr8.io/frontend-system-design/topic/icons-svg-sprites-and-icon-fonts)
+  - [Motion and Animation Guidelines](https://algorithmxlr8.io/frontend-system-design/topic/motion-and-animation-guidelines)
+- **Module 12: Accessibility and i18n**
+  - [WCAG Guidelines for Engineers](https://algorithmxlr8.io/frontend-system-design/topic/wcag-guidelines-for-engineers)
+  - [Semantic HTML and ARIA](https://algorithmxlr8.io/frontend-system-design/topic/semantic-html-and-aria)
+  - [Accessible Names and Labels](https://algorithmxlr8.io/frontend-system-design/topic/accessible-names-and-labels)
+  - [Keyboard Navigation and Focus Management](https://algorithmxlr8.io/frontend-system-design/topic/keyboard-navigation-and-focus-management)
+  - [Accessible Forms and Error Messages](https://algorithmxlr8.io/frontend-system-design/topic/accessible-forms-and-error-messages)
+  - [Accessible Modals, Menus and Tabs](https://algorithmxlr8.io/frontend-system-design/topic/accessible-modals-menus-and-tabs)
+  - [Live Regions for Dynamic Content](https://algorithmxlr8.io/frontend-system-design/topic/live-regions-for-dynamic-content)
+  - [Color Contrast and Visual Accessibility](https://algorithmxlr8.io/frontend-system-design/topic/color-contrast-and-visual-accessibility)
+  - [Reduced Motion and User Preferences](https://algorithmxlr8.io/frontend-system-design/topic/reduced-motion-and-user-preferences)
+  - [Screen Reader Testing](https://algorithmxlr8.io/frontend-system-design/topic/screen-reader-testing)
+  - [Automated Accessibility Testing](https://algorithmxlr8.io/frontend-system-design/topic/automated-accessibility-testing)
+  - [Internationalization, Plurals and RTL](https://algorithmxlr8.io/frontend-system-design/topic/internationalization-plurals-and-rtl)
+  - [Translation Keys and Message Formats](https://algorithmxlr8.io/frontend-system-design/topic/translation-keys-and-message-formats)
+  - [Date, Time and Number Formatting](https://algorithmxlr8.io/frontend-system-design/topic/date-time-and-number-formatting)
+  - [Time Zones in the UI](https://algorithmxlr8.io/frontend-system-design/topic/time-zones-in-the-ui)
+  - [Translating Dynamic Content](https://algorithmxlr8.io/frontend-system-design/topic/translating-dynamic-content)
+  - [Fonts and Layout for Many Languages](https://algorithmxlr8.io/frontend-system-design/topic/fonts-and-layout-for-many-languages)
+  - [Locale Based Bundle Loading](https://algorithmxlr8.io/frontend-system-design/topic/locale-based-bundle-loading)
+- **Module 13: Frontend Security**
+  - [Same Origin Policy](https://algorithmxlr8.io/frontend-system-design/topic/same-origin-policy)
+  - [CORS from the Browser](https://algorithmxlr8.io/frontend-system-design/topic/cors-from-the-browser)
+  - [XSS and Sanitization](https://algorithmxlr8.io/frontend-system-design/topic/xss-and-sanitization)
+  - [DOM Based XSS and Dangerous Sinks](https://algorithmxlr8.io/frontend-system-design/topic/dom-based-xss-and-dangerous-sinks)
+  - [Trusted Types](https://algorithmxlr8.io/frontend-system-design/topic/trusted-types)
+  - [Content Security Policy](https://algorithmxlr8.io/frontend-system-design/topic/content-security-policy)
+  - [Security Headers for Frontends](https://algorithmxlr8.io/frontend-system-design/topic/security-headers-for-frontends)
+  - [CSRF and SameSite Cookies](https://algorithmxlr8.io/frontend-system-design/topic/csrf-and-samesite-cookies)
+  - [Secure Cookie Flags](https://algorithmxlr8.io/frontend-system-design/topic/secure-cookie-flags)
+  - [Clickjacking and iframe Sandboxing](https://algorithmxlr8.io/frontend-system-design/topic/clickjacking-and-iframe-sandboxing)
+  - [postMessage Security](https://algorithmxlr8.io/frontend-system-design/topic/postmessage-security)
+  - [Open Redirects](https://algorithmxlr8.io/frontend-system-design/topic/open-redirects)
+  - [Storing Tokens on the Client](https://algorithmxlr8.io/frontend-system-design/topic/storing-tokens-on-the-client)
+  - [Session Handling in SPAs](https://algorithmxlr8.io/frontend-system-design/topic/session-handling-in-spas)
+  - [PKCE Auth Flow in SPAs](https://algorithmxlr8.io/frontend-system-design/topic/pkce-auth-flow-in-spas)
+  - [Secrets That Must Never Ship to the Client](https://algorithmxlr8.io/frontend-system-design/topic/secrets-that-must-never-ship-to-the-client)
+  - [Client Side Input Validation Limits](https://algorithmxlr8.io/frontend-system-design/topic/client-side-input-validation-limits)
+  - [Third Party Script Risks](https://algorithmxlr8.io/frontend-system-design/topic/third-party-script-risks)
+  - [Subresource Integrity and npm Supply Chain](https://algorithmxlr8.io/frontend-system-design/topic/subresource-integrity-and-npm-supply-chain)
+  - [Dependency Audits and Lockfiles](https://algorithmxlr8.io/frontend-system-design/topic/dependency-audits-and-lockfiles)
+- **Module 14: Real Time UI**
+  - [Polling vs Long Polling vs SSE vs WebSocket on the Client](https://algorithmxlr8.io/frontend-system-design/topic/polling-vs-long-polling-vs-sse-vs-websocket-on-the-client)
+  - [Designing a Real Time Client Layer](https://algorithmxlr8.io/frontend-system-design/topic/designing-a-real-time-client-layer)
+  - [WebSocket Client, Reconnect and Heartbeat](https://algorithmxlr8.io/frontend-system-design/topic/websocket-client-reconnect-and-heartbeat)
+  - [Shared Workers for One Connection Across Tabs](https://algorithmxlr8.io/frontend-system-design/topic/shared-workers-for-one-connection-across-tabs)
+  - [Message Ordering and Deduplication on the Client](https://algorithmxlr8.io/frontend-system-design/topic/message-ordering-and-deduplication-on-the-client)
+  - [Offline Queue for Real Time Messages](https://algorithmxlr8.io/frontend-system-design/topic/offline-queue-for-real-time-messages)
+  - [Syncing Real Time Data with the Client Store](https://algorithmxlr8.io/frontend-system-design/topic/syncing-real-time-data-with-the-client-store)
+  - [Throttling High Frequency Updates](https://algorithmxlr8.io/frontend-system-design/topic/throttling-high-frequency-updates)
+  - [Optimistic UI with Conflicts](https://algorithmxlr8.io/frontend-system-design/topic/optimistic-ui-with-conflicts)
+  - [Presence and Typing Indicators](https://algorithmxlr8.io/frontend-system-design/topic/presence-and-typing-indicators)
+  - [Read Receipts and Delivery States](https://algorithmxlr8.io/frontend-system-design/topic/read-receipts-and-delivery-states)
+  - [Live Cursors](https://algorithmxlr8.io/frontend-system-design/topic/live-cursors)
+  - [Collaborative Editing with OT vs CRDT](https://algorithmxlr8.io/frontend-system-design/topic/collaborative-editing-with-ot-vs-crdt)
+  - [Real Time Notifications in the UI](https://algorithmxlr8.io/frontend-system-design/topic/real-time-notifications-in-the-ui)
+  - [Live Feeds and New Content Banners](https://algorithmxlr8.io/frontend-system-design/topic/live-feeds-and-new-content-banners)
+  - [Real Time Charts and Tickers](https://algorithmxlr8.io/frontend-system-design/topic/real-time-charts-and-tickers)
+  - [WebRTC Basics for the Frontend](https://algorithmxlr8.io/frontend-system-design/topic/webrtc-basics-for-the-frontend)
 
 ## 6. API Design
 
-```text
-API Design
-├── Module 1: API Fundamentals
-│   ├── What is an API?
-│   ├── Types of APIs
-│   ├── REST vs SOAP
-│   ├── REST vs RPC
-│   ├── HTTP Fundamentals
-│   └── Request and Response Lifecycle
-├── Module 2: HTTP Deep Dive
-│   ├── HTTP Methods
-│   ├── HTTP Status Codes
-│   ├── HTTP Headers
-│   ├── Request and Response Body
-│   ├── Content Types
-│   ├── HTTP vs HTTPS
-│   └── Cookies and Sessions
-├── Module 3: REST API Design
-│   ├── REST Architecture Principles
-│   ├── Resource-Based Design
-│   ├── URI Naming Conventions
-│   ├── CRUD Operations
-│   ├── Nested Resources
-│   ├── Stateless APIs
-│   └── HATEOAS
-├── Module 4: Request & Response Design
-│   ├── Request DTOs
-│   ├── Response DTOs
-│   ├── Data Serialization
-│   ├── Request Validation
-│   ├── Standard Response Structure
-│   ├── Error Response Design
-│   └── Global Exception Handling
-├── Module 5: API Versioning
-│   ├── URI Versioning
-│   ├── Header Versioning
-│   ├── Query Parameter Versioning
-│   ├── Backward Compatibility
-│   ├── API Deprecation
-│   └── Version Migration Strategy
-├── Module 6: Pagination & Filtering
-│   ├── Offset Pagination
-│   ├── Cursor-Based Pagination
-│   ├── Keyset Pagination
-│   ├── Sorting
-│   ├── Filtering
-│   ├── Searching
-│   └── Dynamic Query Parameters
-├── Module 7: Authentication
-│   ├── Basic Authentication
-│   ├── API Key Authentication
-│   ├── JWT Authentication
-│   ├── OAuth 2.0
-│   ├── OpenID Connect
-│   ├── Access and Refresh Tokens
-│   └── Session-Based Authentication
-├── Module 8: Authorization
-│   ├── RBAC
-│   ├── ABAC
-│   ├── PBAC
-│   ├── Permission-Based Access
-│   ├── Role and Permission Mapping
-│   ├── Resource-Level Authorization
-│   └── Multi-Tenant Authorization
-├── Module 9: API Security
-│   ├── Rate Limiting
-│   ├── Throttling
-│   ├── CORS
-│   ├── CSRF
-│   ├── XSS
-│   ├── SQL Injection
-│   ├── Input Sanitization
-│   ├── OWASP API Security Top 10
-│   └── API Key Management
-├── Module 10: Advanced API Concepts
-│   ├── Idempotency
-│   ├── Retry Mechanism
-│   ├── Timeout Handling
-│   ├── Circuit Breaker
-│   ├── Bulk APIs
-│   ├── Webhooks
-│   ├── Asynchronous APIs
-│   ├── Long Polling
-│   ├── Server-Sent Events
-│   └── WebSockets
-├── Module 11: API Architecture
-│   ├── API Gateway
-│   ├── Backend for Frontend (BFF)
-│   ├── GraphQL
-│   ├── gRPC
-│   ├── Microservices APIs
-│   ├── Service-to-Service Communication
-│   ├── API Aggregation
-│   └── API Composition
-├── Module 12: API Documentation & Testing
-│   ├── OpenAPI Specification
-│   ├── Swagger
-│   ├── Postman
-│   ├── Unit Testing
-│   ├── Integration Testing
-│   └── Contract Testing
-├── Module 13: API Performance
-│   ├── Response Caching
-│   ├── Redis Caching
-│   ├── Connection Pooling
-│   └── Latency Optimization
-└── Module 14: Production API Engineering
-    ├── API Logging
-    ├── Distributed Tracing
-    ├── Health Checks
-    ├── Metrics and Observability
-    └── API Deployment Strategies
-```
+- **Module 1: API Fundamentals**
+  - [What is an API?](https://algorithmxlr8.io/api-design/topic/what-is-an-api)
+  - [Types of APIs](https://algorithmxlr8.io/api-design/topic/types-of-apis)
+  - [REST vs SOAP](https://algorithmxlr8.io/api-design/topic/rest-vs-soap)
+  - [REST vs RPC](https://algorithmxlr8.io/api-design/topic/rest-vs-rpc)
+  - [HTTP Fundamentals](https://algorithmxlr8.io/api-design/topic/http-fundamentals)
+  - [Request and Response Lifecycle](https://algorithmxlr8.io/api-design/topic/request-and-response-lifecycle)
+- **Module 2: HTTP Deep Dive**
+  - [HTTP Methods](https://algorithmxlr8.io/api-design/topic/http-methods)
+  - [HTTP Status Codes](https://algorithmxlr8.io/api-design/topic/http-status-codes)
+  - [HTTP Headers](https://algorithmxlr8.io/api-design/topic/http-headers)
+  - [Request and Response Body](https://algorithmxlr8.io/api-design/topic/request-and-response-body)
+  - [Content Types](https://algorithmxlr8.io/api-design/topic/content-types)
+  - [HTTP vs HTTPS](https://algorithmxlr8.io/api-design/topic/http-vs-https)
+  - [Cookies and Sessions](https://algorithmxlr8.io/api-design/topic/cookies-and-sessions)
+- **Module 3: REST API Design**
+  - [REST Architecture Principles](https://algorithmxlr8.io/api-design/topic/rest-architecture-principles)
+  - [Resource-Based Design](https://algorithmxlr8.io/api-design/topic/resource-based-design)
+  - [URI Naming Conventions](https://algorithmxlr8.io/api-design/topic/uri-naming-conventions)
+  - [CRUD Operations](https://algorithmxlr8.io/api-design/topic/crud-operations)
+  - [Nested Resources](https://algorithmxlr8.io/api-design/topic/nested-resources)
+  - [Stateless APIs](https://algorithmxlr8.io/api-design/topic/stateless-apis)
+  - [HATEOAS](https://algorithmxlr8.io/api-design/topic/hateoas)
+- **Module 4: Request & Response Design**
+  - [Request DTOs](https://algorithmxlr8.io/api-design/topic/request-dtos)
+  - [Response DTOs](https://algorithmxlr8.io/api-design/topic/response-dtos)
+  - [Data Serialization](https://algorithmxlr8.io/api-design/topic/data-serialization)
+  - [Request Validation](https://algorithmxlr8.io/api-design/topic/request-validation)
+  - [Standard Response Structure](https://algorithmxlr8.io/api-design/topic/standard-response-structure)
+  - [Error Response Design](https://algorithmxlr8.io/api-design/topic/error-response-design)
+  - [Global Exception Handling](https://algorithmxlr8.io/api-design/topic/global-exception-handling)
+- **Module 5: API Versioning**
+  - [URI Versioning](https://algorithmxlr8.io/api-design/topic/uri-versioning)
+  - [Header Versioning](https://algorithmxlr8.io/api-design/topic/header-versioning)
+  - [Query Parameter Versioning](https://algorithmxlr8.io/api-design/topic/query-parameter-versioning)
+  - [Backward Compatibility](https://algorithmxlr8.io/api-design/topic/backward-compatibility)
+  - [API Deprecation](https://algorithmxlr8.io/api-design/topic/api-deprecation)
+  - [Version Migration Strategy](https://algorithmxlr8.io/api-design/topic/version-migration-strategy)
+- **Module 6: Pagination & Filtering**
+  - [Offset Pagination](https://algorithmxlr8.io/api-design/topic/offset-pagination)
+  - [Cursor-Based Pagination](https://algorithmxlr8.io/api-design/topic/cursor-based-pagination)
+  - [Keyset Pagination](https://algorithmxlr8.io/api-design/topic/keyset-pagination)
+  - [Sorting](https://algorithmxlr8.io/api-design/topic/sorting)
+  - [Filtering](https://algorithmxlr8.io/api-design/topic/filtering)
+  - [Searching](https://algorithmxlr8.io/api-design/topic/searching)
+  - [Dynamic Query Parameters](https://algorithmxlr8.io/api-design/topic/dynamic-query-parameters)
+- **Module 7: Authentication**
+  - [Basic Authentication](https://algorithmxlr8.io/api-design/topic/basic-authentication)
+  - [API Key Authentication](https://algorithmxlr8.io/api-design/topic/api-key-authentication)
+  - [JWT Authentication](https://algorithmxlr8.io/api-design/topic/jwt-authentication)
+  - [OAuth 2.0](https://algorithmxlr8.io/api-design/topic/oauth-2-0)
+  - [OpenID Connect](https://algorithmxlr8.io/api-design/topic/openid-connect)
+  - [Access and Refresh Tokens](https://algorithmxlr8.io/api-design/topic/access-and-refresh-tokens)
+  - [Session-Based Authentication](https://algorithmxlr8.io/api-design/topic/session-based-authentication)
+- **Module 8: Authorization**
+  - [RBAC](https://algorithmxlr8.io/api-design/topic/rbac)
+  - [ABAC](https://algorithmxlr8.io/api-design/topic/abac)
+  - [PBAC](https://algorithmxlr8.io/api-design/topic/pbac)
+  - [Permission-Based Access](https://algorithmxlr8.io/api-design/topic/permission-based-access)
+  - [Role and Permission Mapping](https://algorithmxlr8.io/api-design/topic/role-and-permission-mapping)
+  - [Resource-Level Authorization](https://algorithmxlr8.io/api-design/topic/resource-level-authorization)
+  - [Multi-Tenant Authorization](https://algorithmxlr8.io/api-design/topic/multi-tenant-authorization)
+- **Module 9: API Security**
+  - [Rate Limiting](https://algorithmxlr8.io/api-design/topic/rate-limiting)
+  - [Throttling](https://algorithmxlr8.io/api-design/topic/throttling)
+  - [CORS](https://algorithmxlr8.io/api-design/topic/cors)
+  - [CSRF](https://algorithmxlr8.io/api-design/topic/csrf)
+  - [XSS](https://algorithmxlr8.io/api-design/topic/xss)
+  - [SQL Injection](https://algorithmxlr8.io/api-design/topic/sql-injection)
+  - [Input Sanitization](https://algorithmxlr8.io/api-design/topic/input-sanitization)
+  - [OWASP API Security Top 10](https://algorithmxlr8.io/api-design/topic/owasp-api-security-top-10)
+  - [API Key Management](https://algorithmxlr8.io/api-design/topic/api-key-management)
+- **Module 10: Advanced API Concepts**
+  - [Idempotency](https://algorithmxlr8.io/api-design/topic/idempotency)
+  - [Retry Mechanism](https://algorithmxlr8.io/api-design/topic/retry-mechanism)
+  - [Timeout Handling](https://algorithmxlr8.io/api-design/topic/timeout-handling)
+  - [Circuit Breaker](https://algorithmxlr8.io/api-design/topic/circuit-breaker)
+  - [Bulk APIs](https://algorithmxlr8.io/api-design/topic/bulk-apis)
+  - [Webhooks](https://algorithmxlr8.io/api-design/topic/webhooks)
+  - [Asynchronous APIs](https://algorithmxlr8.io/api-design/topic/asynchronous-apis)
+  - [Long Polling](https://algorithmxlr8.io/api-design/topic/long-polling)
+  - [Server-Sent Events](https://algorithmxlr8.io/api-design/topic/server-sent-events)
+  - [WebSockets](https://algorithmxlr8.io/api-design/topic/websockets)
+- **Module 11: API Architecture**
+  - [API Gateway](https://algorithmxlr8.io/api-design/topic/api-gateway)
+  - [Backend for Frontend (BFF)](https://algorithmxlr8.io/api-design/topic/backend-for-frontend-bff)
+  - [GraphQL](https://algorithmxlr8.io/api-design/topic/graphql)
+  - [gRPC](https://algorithmxlr8.io/api-design/topic/grpc)
+  - [Microservices APIs](https://algorithmxlr8.io/api-design/topic/microservices-apis)
+  - [Service-to-Service Communication](https://algorithmxlr8.io/api-design/topic/service-to-service-communication)
+  - [API Aggregation](https://algorithmxlr8.io/api-design/topic/api-aggregation)
+  - [API Composition](https://algorithmxlr8.io/api-design/topic/api-composition)
+- **Module 12: API Documentation & Testing**
+  - [OpenAPI Specification](https://algorithmxlr8.io/api-design/topic/openapi-specification)
+  - [Swagger](https://algorithmxlr8.io/api-design/topic/swagger)
+  - [Postman](https://algorithmxlr8.io/api-design/topic/postman)
+  - [Unit Testing](https://algorithmxlr8.io/api-design/topic/unit-testing)
+  - [Integration Testing](https://algorithmxlr8.io/api-design/topic/integration-testing)
+  - [Contract Testing](https://algorithmxlr8.io/api-design/topic/contract-testing)
+- **Module 13: API Performance**
+  - [Response Caching](https://algorithmxlr8.io/api-design/topic/response-caching)
+  - [Redis Caching](https://algorithmxlr8.io/api-design/topic/redis-caching)
+  - [Connection Pooling](https://algorithmxlr8.io/api-design/topic/connection-pooling)
+  - [Latency Optimization](https://algorithmxlr8.io/api-design/topic/latency-optimization)
+- **Module 14: Production API Engineering**
+  - [API Logging](https://algorithmxlr8.io/api-design/topic/api-logging)
+  - [Distributed Tracing](https://algorithmxlr8.io/api-design/topic/distributed-tracing)
+  - [Health Checks](https://algorithmxlr8.io/api-design/topic/health-checks)
+  - [Metrics and Observability](https://algorithmxlr8.io/api-design/topic/metrics-and-observability)
+  - [API Deployment Strategies](https://algorithmxlr8.io/api-design/topic/api-deployment-strategies)
 
 ## 7. Database Design
 
-```text
-Database Design
-├── Module 1: Database Fundamentals
-│   ├── What is a Database?
-│   ├── DBMS vs RDBMS
-│   ├── SQL vs NoSQL
-│   ├── Types of Databases
-│   ├── Relational Database Concepts
-│   └── Database Architecture
-├── Module 2: Data Modeling
-│   ├── Entity and Attributes
-│   ├── Entity Relationship Diagrams
-│   ├── One-to-One Relationships
-│   ├── One-to-Many Relationships
-│   ├── Many-to-Many Relationships
-│   ├── Cardinality
-│   └── Database Constraints
-├── Module 3: Relational Database Design
-│   ├── Tables and Columns
-│   ├── Primary Keys
-│   ├── Foreign Keys
-│   ├── Candidate Keys
-│   ├── Composite Keys
-│   ├── Unique Constraints
-│   ├── Check Constraints
-│   └── Referential Integrity
-├── Module 4: Database Normalization
-│   ├── Data Redundancy
-│   ├── Functional Dependencies
-│   ├── First Normal Form (1NF)
-│   ├── Second Normal Form (2NF)
-│   ├── Third Normal Form (3NF)
-│   ├── BCNF
-│   └── Denormalization
-├── Module 5: SQL Fundamentals
-│   ├── DDL
-│   ├── DML
-│   ├── DQL
-│   ├── DCL
-│   ├── TCL
-│   ├── Joins
-│   ├── Subqueries
-│   ├── CTE
-│   ├── Window Functions
-│   ├── Stored Procedures
-│   └── Triggers
-├── Module 6: Database Schema Design
-│   ├── Naming Conventions
-│   ├── Data Types
-│   ├── Schema Organization
-│   ├── Audit Columns
-│   ├── Soft Delete
-│   ├── Status Management
-│   ├── Schema Migration
-│   └── Schema Evolution
-├── Module 7: Database Indexing
-│   ├── What is Indexing?
-│   ├── Clustered Index
-│   ├── Non-Clustered Index
-│   ├── B-Tree Index
-│   ├── Hash Index
-│   ├── Composite Index
-│   ├── Unique Index
-│   ├── Partial Index
-│   ├── Expression Index
-│   ├── Covering Index
-│   ├── GIN Index
-│   ├── GiST Index
-│   ├── BRIN Index
-│   └── Trigram Index
-├── Module 8: Query Optimization
-│   ├── Query Execution Plan
-│   ├── Join Algorithms
-│   └── Slow Query Optimization
-├── Module 9: Transactions & Concurrency
-│   ├── ACID Properties
-│   ├── Isolation Levels
-│   ├── MVCC
-│   ├── Optimistic Locking
-│   ├── Pessimistic Locking
-│   └── Deadlocks
-├── Module 10: Database Scaling
-│   ├── Database Replication
-│   ├── Database Sharding
-│   └── Table Partitioning
-├── Module 11: NoSQL Database Design
-│   └── MongoDB Schema Design
-├── Module 12: Distributed Database Concepts
-│   ├── CAP Theorem
-│   └── Saga Pattern
-├── Module 13: Database Architecture Patterns
-│   ├── CQRS
-│   └── Change Data Capture (CDC)
-├── Module 14: Database Reliability & Security
-│   ├── Database Backup
-│   └── Connection Pooling
-└── Module 15: Production Database Engineering
-    └── Zero-Downtime Migrations
-```
+- **Module 1: Database Fundamentals**
+  - [What is a Database?](https://algorithmxlr8.io/database-design/topic/what-is-a-database)
+  - [DBMS vs RDBMS](https://algorithmxlr8.io/database-design/topic/dbms-vs-rdbms)
+  - [SQL vs NoSQL](https://algorithmxlr8.io/database-design/topic/sql-vs-nosql)
+  - [Types of Databases](https://algorithmxlr8.io/database-design/topic/types-of-databases)
+  - [Relational Database Concepts](https://algorithmxlr8.io/database-design/topic/relational-database-concepts)
+  - [Database Architecture](https://algorithmxlr8.io/database-design/topic/database-architecture)
+- **Module 2: Data Modeling**
+  - [Entity and Attributes](https://algorithmxlr8.io/database-design/topic/entity-and-attributes)
+  - [Entity Relationship Diagrams](https://algorithmxlr8.io/database-design/topic/entity-relationship-diagrams)
+  - [One-to-One Relationships](https://algorithmxlr8.io/database-design/topic/one-to-one-relationships)
+  - [One-to-Many Relationships](https://algorithmxlr8.io/database-design/topic/one-to-many-relationships)
+  - [Many-to-Many Relationships](https://algorithmxlr8.io/database-design/topic/many-to-many-relationships)
+  - [Cardinality](https://algorithmxlr8.io/database-design/topic/cardinality)
+  - [Database Constraints](https://algorithmxlr8.io/database-design/topic/database-constraints)
+- **Module 3: Relational Database Design**
+  - [Tables and Columns](https://algorithmxlr8.io/database-design/topic/tables-and-columns)
+  - [Primary Keys](https://algorithmxlr8.io/database-design/topic/primary-keys)
+  - [Foreign Keys](https://algorithmxlr8.io/database-design/topic/foreign-keys)
+  - [Candidate Keys](https://algorithmxlr8.io/database-design/topic/candidate-keys)
+  - [Composite Keys](https://algorithmxlr8.io/database-design/topic/composite-keys)
+  - [Unique Constraints](https://algorithmxlr8.io/database-design/topic/unique-constraints)
+  - [Check Constraints](https://algorithmxlr8.io/database-design/topic/check-constraints)
+  - [Referential Integrity](https://algorithmxlr8.io/database-design/topic/referential-integrity)
+- **Module 4: Database Normalization**
+  - [Data Redundancy](https://algorithmxlr8.io/database-design/topic/data-redundancy)
+  - [Functional Dependencies](https://algorithmxlr8.io/database-design/topic/functional-dependencies)
+  - [First Normal Form (1NF)](https://algorithmxlr8.io/database-design/topic/first-normal-form-1nf)
+  - [Second Normal Form (2NF)](https://algorithmxlr8.io/database-design/topic/second-normal-form-2nf)
+  - [Third Normal Form (3NF)](https://algorithmxlr8.io/database-design/topic/third-normal-form-3nf)
+  - [BCNF](https://algorithmxlr8.io/database-design/topic/bcnf)
+  - [Denormalization](https://algorithmxlr8.io/database-design/topic/denormalization)
+- **Module 5: SQL Fundamentals**
+  - [DDL](https://algorithmxlr8.io/database-design/topic/ddl)
+  - [DML](https://algorithmxlr8.io/database-design/topic/dml)
+  - [DQL](https://algorithmxlr8.io/database-design/topic/dql)
+  - [DCL](https://algorithmxlr8.io/database-design/topic/dcl)
+  - [TCL](https://algorithmxlr8.io/database-design/topic/tcl)
+  - [Joins](https://algorithmxlr8.io/database-design/topic/joins)
+  - [Subqueries](https://algorithmxlr8.io/database-design/topic/subqueries)
+  - [CTE](https://algorithmxlr8.io/database-design/topic/cte)
+  - [Window Functions](https://algorithmxlr8.io/database-design/topic/window-functions)
+  - [Stored Procedures](https://algorithmxlr8.io/database-design/topic/stored-procedures)
+  - [Triggers](https://algorithmxlr8.io/database-design/topic/triggers)
+- **Module 6: Database Schema Design**
+  - [Naming Conventions](https://algorithmxlr8.io/database-design/topic/naming-conventions)
+  - [Data Types](https://algorithmxlr8.io/database-design/topic/data-types)
+  - [Schema Organization](https://algorithmxlr8.io/database-design/topic/schema-organization)
+  - [Audit Columns](https://algorithmxlr8.io/database-design/topic/audit-columns)
+  - [Soft Delete](https://algorithmxlr8.io/database-design/topic/soft-delete)
+  - [Status Management](https://algorithmxlr8.io/database-design/topic/status-management)
+  - [Schema Migration](https://algorithmxlr8.io/database-design/topic/schema-migration)
+  - [Schema Evolution](https://algorithmxlr8.io/database-design/topic/schema-evolution)
+- **Module 7: Database Indexing**
+  - [What is Indexing?](https://algorithmxlr8.io/database-design/topic/what-is-indexing)
+  - [Clustered Index](https://algorithmxlr8.io/database-design/topic/clustered-index)
+  - [Non-Clustered Index](https://algorithmxlr8.io/database-design/topic/non-clustered-index)
+  - [B-Tree Index](https://algorithmxlr8.io/database-design/topic/b-tree-index)
+  - [Hash Index](https://algorithmxlr8.io/database-design/topic/hash-index)
+  - [Composite Index](https://algorithmxlr8.io/database-design/topic/composite-index)
+  - [Unique Index](https://algorithmxlr8.io/database-design/topic/unique-index)
+  - [Partial Index](https://algorithmxlr8.io/database-design/topic/partial-index)
+  - [Expression Index](https://algorithmxlr8.io/database-design/topic/expression-index)
+  - [Covering Index](https://algorithmxlr8.io/database-design/topic/covering-index)
+  - [GIN Index](https://algorithmxlr8.io/database-design/topic/gin-index)
+  - [GiST Index](https://algorithmxlr8.io/database-design/topic/gist-index)
+  - [BRIN Index](https://algorithmxlr8.io/database-design/topic/brin-index)
+  - [Trigram Index](https://algorithmxlr8.io/database-design/topic/trigram-index)
+- **Module 8: Query Optimization**
+  - [Query Execution Plan](https://algorithmxlr8.io/database-design/topic/query-execution-plan)
+  - [Join Algorithms](https://algorithmxlr8.io/database-design/topic/join-algorithms)
+  - [Slow Query Optimization](https://algorithmxlr8.io/database-design/topic/slow-query-optimization)
+- **Module 9: Transactions & Concurrency**
+  - [ACID Properties](https://algorithmxlr8.io/database-design/topic/acid-properties)
+  - [Isolation Levels](https://algorithmxlr8.io/database-design/topic/isolation-levels)
+  - [MVCC](https://algorithmxlr8.io/database-design/topic/mvcc)
+  - [Optimistic Locking](https://algorithmxlr8.io/database-design/topic/optimistic-locking)
+  - [Pessimistic Locking](https://algorithmxlr8.io/database-design/topic/pessimistic-locking)
+  - [Deadlocks](https://algorithmxlr8.io/database-design/topic/deadlocks)
+- **Module 10: Database Scaling**
+  - [Database Replication](https://algorithmxlr8.io/database-design/topic/database-replication)
+  - [Database Sharding](https://algorithmxlr8.io/database-design/topic/database-sharding)
+  - [Table Partitioning](https://algorithmxlr8.io/database-design/topic/table-partitioning)
+- **Module 11: NoSQL Database Design**
+  - [MongoDB Schema Design](https://algorithmxlr8.io/database-design/topic/mongodb-schema-design)
+- **Module 12: Distributed Database Concepts**
+  - [CAP Theorem](https://algorithmxlr8.io/database-design/topic/cap-theorem)
+  - [Saga Pattern](https://algorithmxlr8.io/database-design/topic/saga-pattern)
+- **Module 13: Database Architecture Patterns**
+  - [CQRS](https://algorithmxlr8.io/database-design/topic/cqrs)
+  - [Change Data Capture (CDC)](https://algorithmxlr8.io/database-design/topic/change-data-capture-cdc)
+- **Module 14: Database Reliability & Security**
+  - [Database Backup](https://algorithmxlr8.io/database-design/topic/database-backup)
+  - [Connection Pooling](https://algorithmxlr8.io/database-design/topic/connection-pooling)
+- **Module 15: Production Database Engineering**
+  - [Zero-Downtime Migrations](https://algorithmxlr8.io/database-design/topic/zero-downtime-migrations)
 
 ## 8. System Design Patterns
 
-```text
-System Design Patterns
-└── Patterns
-    ├── High Read Traffic
-    ├── Media Streaming
-    ├── Multi-Tenancy
-    ├── Leader Election
-    ├── Distributed Counting
-    ├── Multi-Region Architecture
-    ├── High Write Traffic
-    ├── Distributed Transactions
-    ├── Realtime Updates
-    ├── Fanout Pattern
-    ├── Handling Traffic Spikes
-    ├── Handling Large Files
-    ├── Handling Location Data
-    ├── Recommendations
-    ├── Removing Single Points of Failure
-    ├── Failure Detection
-    ├── Handling Failures
-    ├── Handling Hot Keys
-    ├── Deduplicating Data
-    └── Generating Unique IDs
-```
+- **Patterns**
+  - [High Read Traffic](https://algorithmxlr8.io/system-design/interview-pattern/high-read-traffic)
+  - [Media Streaming](https://algorithmxlr8.io/system-design/interview-pattern/media-streaming)
+  - [Multi-Tenancy](https://algorithmxlr8.io/system-design/interview-pattern/multi-tenancy)
+  - [Leader Election](https://algorithmxlr8.io/system-design/interview-pattern/leader-election)
+  - [Distributed Counting](https://algorithmxlr8.io/system-design/interview-pattern/distributed-counting)
+  - [Multi-Region Architecture](https://algorithmxlr8.io/system-design/interview-pattern/multi-region-architecture)
+  - [High Write Traffic](https://algorithmxlr8.io/system-design/interview-pattern/high-write-traffic)
+  - [Distributed Transactions](https://algorithmxlr8.io/system-design/interview-pattern/distributed-transactions)
+  - [Realtime Updates](https://algorithmxlr8.io/system-design/interview-pattern/realtime-updates)
+  - [Fanout Pattern](https://algorithmxlr8.io/system-design/interview-pattern/fanout-pattern)
+  - [Handling Traffic Spikes](https://algorithmxlr8.io/system-design/interview-pattern/handling-traffic-spikes)
+  - [Handling Large Files](https://algorithmxlr8.io/system-design/interview-pattern/handling-large-files)
+  - [Handling Location Data](https://algorithmxlr8.io/system-design/interview-pattern/handling-location-data)
+  - [Recommendations](https://algorithmxlr8.io/system-design/interview-pattern/recommendations)
+  - [Removing Single Points of Failure](https://algorithmxlr8.io/system-design/interview-pattern/removing-single-points-of-failure)
+  - [Failure Detection](https://algorithmxlr8.io/system-design/interview-pattern/failure-detection)
+  - [Handling Failures](https://algorithmxlr8.io/system-design/interview-pattern/handling-failures)
+  - [Handling Hot Keys](https://algorithmxlr8.io/system-design/interview-pattern/handling-hot-keys)
+  - [Deduplicating Data](https://algorithmxlr8.io/system-design/interview-pattern/deduplicating-data)
+  - [Generating Unique IDs](https://algorithmxlr8.io/system-design/interview-pattern/generating-unique-ids)
 
 ## 9. System Design Scenarios: HLD
 
-```text
-HLD Scenarios
-├── Messaging
-│   ├── What if queue backlog increases continuously?
-│   ├── What if notification service sends duplicates?
-│   ├── What if Kafka goes down?
-│   ├── What if the business demands exactly-once processing?
-│   ├── What if events from different shards arrive out of order?
-│   ├── What if the dead letter queue fills up?
-│   ├── What if the change data capture pipeline falls behind?
-│   └── What if the transactional outbox table grows out of control?
-├── Storage
-│   ├── What if database connection pool exhausts?
-│   ├── What if schema migration fails midway?
-│   ├── What if cache becomes inconsistent with DB?
-│   ├── What if leader election fails?
-│   ├── What if hot partition issue happens?
-│   ├── What if split-brain problem occurs?
-│   ├── What if one shard grows much larger than others?
-│   ├── What if your primary DB is overloaded?
-│   ├── What if distributed lock never releases?
-│   ├── What if users see stale data?
-│   ├── What if Redis crashes?
-│   ├── What if DB replication lag increases?
-│   ├── What if two services update same data simultaneously?
-│   ├── What if you must count likes or views at massive scale?
-│   ├── What if search must scale to billions of records?
-│   ├── What if you need globally unique IDs at scale?
-│   ├── What if you must store and serve very large files?
-│   ├── What if object storage returns a stale or missing object?
-│   ├── What if your time series data grows forever?
-│   ├── What if a customer uploads a ten gigabyte import file?
-│   ├── What if your search index becomes corrupt or inconsistent?
-│   ├── What if a geo-sharded user relocates permanently?
-│   ├── What if the 2PC coordinator dies mid-commit?
-│   ├── What if server clocks drift out of sync?
-│   ├── What if two regions accept conflicting writes?
-│   └── What if a user cannot see their own write?
-├── Scalability
-│   ├── What if AI inference latency increases?
-│   ├── What if network partition happens?
-│   ├── What if 10M requests hit your service suddenly?
-│   ├── What if CDN fails globally?
-│   ├── What if Kubernetes node crashes?
-│   ├── What if retry mechanism causes cascading failures?
-│   ├── What if one microservice becomes slow?
-│   ├── What if system must scale from 1M to 1B users?
-│   ├── What if traffic spikes 100x during sale/event?
-│   ├── What if thundering herd problem happens?
-│   ├── What if autoscaling doesn't scale fast enough?
-│   ├── What if deployment breaks production?
-│   ├── What if load balancer becomes bottleneck?
-│   ├── What if users are spread across the globe?
-│   ├── What if serverless cold starts make latency unpredictable?
-│   ├── What if your cloud bill doubles overnight?
-│   ├── What if your logging bill grows larger than your compute bill?
-│   ├── What if the video transcoding queue backs up for hours?
-│   ├── What if your recommendation model stops reflecting reality?
-│   ├── What if sticky sessions stop working?
-│   ├── What if one tenant degrades performance for everyone?
-│   ├── What if the cache is empty after a restart?
-│   └── What if a nightly batch job no longer finishes in its window?
-├── API
-│   ├── What if one API starts timing out?
-│   ├── What if duplicate payments happen?
-│   ├── What if you must change an API without breaking clients?
-│   ├── What if you must paginate a huge dataset?
-│   ├── What if you end up maintaining ten API versions?
-│   ├── What if a large file upload fails at ninety percent?
-│   ├── What if webhook delivery to a customer keeps failing?
-│   ├── What if a single GraphQL query can overload your backend?
-│   └── What if a client retries a payment request without an idempotency key?
-├── Reliability
-│   ├── What if one region completely fails?
-│   ├── What if cloud provider region becomes unavailable?
-│   ├── What if your database suddenly gets deleted?
-│   ├── What if data corruption happens silently?
-│   ├── What if backups are corrupted?
-│   ├── What if disaster recovery also fails?
-│   ├── What if you must choose between consistency and availability?
-│   ├── What if canary metrics are too noisy to make a decision?
-│   ├── What if DNS changes do not propagate in time?
-│   ├── What if sampling means the trace you need was never recorded?
-│   ├── What if a multi-step workflow stalls halfway through?
-│   ├── What if service discovery goes down?
-│   ├── What if the feature flag service becomes unavailable?
-│   ├── What if your monitoring system goes down during an incident?
-│   ├── What if a circuit breaker never closes again?
-│   ├── What if a health check reports healthy but the service is broken?
-│   ├── What if you cannot roll back a deployment?
-│   └── What if a config change takes down the whole fleet instantly?
-├── Security
-│   ├── What if authentication service goes down?
-│   ├── What if secrets/API keys leak?
-│   ├── What if malicious traffic/DDoS attack comes?
-│   ├── What if you must rate limit a public API?
-│   ├── What if a user demands deletion of all their data?
-│   ├── What if someone tampers with the audit log?
-│   ├── What if one tenant can see another tenant data?
-│   ├── What if data must never leave a specific country?
-│   ├── What if a TLS certificate expires in production?
-│   ├── What if a JWT access token is stolen?
-│   └── What if your identity provider goes down?
-└── Real-time
-    ├── What if millions of websocket connections drop together?
-    ├── What if millions join livestream at same time?
-    ├── What if realtime analytics becomes delayed?
-    ├── What if a celebrity post triggers a fanout storm?
-    ├── What if your analytics numbers do not match the database?
-    ├── What if the online presence indicator is wrong?
-    ├── What if a long-lived gRPC stream keeps dropping?
-    └── What if chat messages are lost or arrive twice?
-```
+- **Messaging**
+  - [What if queue backlog increases continuously?](https://algorithmxlr8.io/system-design-scenario/what-if-queue-backlog-grows)
+  - [What if notification service sends duplicates?](https://algorithmxlr8.io/system-design-scenario/what-if-notification-duplicates)
+  - [What if Kafka goes down?](https://algorithmxlr8.io/system-design-scenario/what-if-kafka-goes-down)
+  - [What if the business demands exactly-once processing?](https://algorithmxlr8.io/system-design-scenario/what-if-exactly-once-across-services)
+  - [What if events from different shards arrive out of order?](https://algorithmxlr8.io/system-design-scenario/what-if-event-ordering-across-shards)
+  - [What if the dead letter queue fills up?](https://algorithmxlr8.io/system-design-scenario/what-if-dead-letter-queue-fills-up)
+  - [What if the change data capture pipeline falls behind?](https://algorithmxlr8.io/system-design-scenario/what-if-cdc-pipeline-lags)
+  - [What if the transactional outbox table grows out of control?](https://algorithmxlr8.io/system-design-scenario/what-if-outbox-table-grows)
+- **Storage**
+  - [What if database connection pool exhausts?](https://algorithmxlr8.io/system-design-scenario/what-if-db-connection-pool-exhausts)
+  - [What if schema migration fails midway?](https://algorithmxlr8.io/system-design-scenario/what-if-schema-migration-fails)
+  - [What if cache becomes inconsistent with DB?](https://algorithmxlr8.io/system-design-scenario/what-if-cache-inconsistent)
+  - [What if leader election fails?](https://algorithmxlr8.io/system-design-scenario/what-if-leader-election-fails)
+  - [What if hot partition issue happens?](https://algorithmxlr8.io/system-design-scenario/what-if-hot-partition)
+  - [What if split-brain problem occurs?](https://algorithmxlr8.io/system-design-scenario/what-if-split-brain)
+  - [What if one shard grows much larger than others?](https://algorithmxlr8.io/system-design-scenario/what-if-shard-imbalance)
+  - [What if your primary DB is overloaded?](https://algorithmxlr8.io/system-design-scenario/what-if-primary-db-overloaded)
+  - [What if distributed lock never releases?](https://algorithmxlr8.io/system-design-scenario/what-if-distributed-lock-unreleased)
+  - [What if users see stale data?](https://algorithmxlr8.io/system-design-scenario/what-if-users-see-stale-data)
+  - [What if Redis crashes?](https://algorithmxlr8.io/system-design-scenario/what-if-redis-crashes)
+  - [What if DB replication lag increases?](https://algorithmxlr8.io/system-design-scenario/what-if-replication-lag)
+  - [What if two services update same data simultaneously?](https://algorithmxlr8.io/system-design-scenario/what-if-concurrent-data-updates)
+  - [What if you must count likes or views at massive scale?](https://algorithmxlr8.io/system-design-scenario/what-if-counting-at-scale)
+  - [What if search must scale to billions of records?](https://algorithmxlr8.io/system-design-scenario/what-if-search-scales-to-billions)
+  - [What if you need globally unique IDs at scale?](https://algorithmxlr8.io/system-design-scenario/what-if-unique-id-generation)
+  - [What if you must store and serve very large files?](https://algorithmxlr8.io/system-design-scenario/what-if-large-file-storage)
+  - [What if object storage returns a stale or missing object?](https://algorithmxlr8.io/system-design-scenario/what-if-object-storage-eventually-consistent)
+  - [What if your time series data grows forever?](https://algorithmxlr8.io/system-design-scenario/what-if-timeseries-data-grows-forever)
+  - [What if a customer uploads a ten gigabyte import file?](https://algorithmxlr8.io/system-design-scenario/what-if-bulk-import-10gb)
+  - [What if your search index becomes corrupt or inconsistent?](https://algorithmxlr8.io/system-design-scenario/what-if-elasticsearch-index-corrupt)
+  - [What if a geo-sharded user relocates permanently?](https://algorithmxlr8.io/system-design-scenario/what-if-geo-sharding-user-moves)
+  - [What if the 2PC coordinator dies mid-commit?](https://algorithmxlr8.io/system-design-scenario/what-if-two-phase-commit-coordinator-dies)
+  - [What if server clocks drift out of sync?](https://algorithmxlr8.io/system-design-scenario/what-if-clock-skew-across-servers)
+  - [What if two regions accept conflicting writes?](https://algorithmxlr8.io/system-design-scenario/what-if-cross-region-write-conflicts)
+  - [What if a user cannot see their own write?](https://algorithmxlr8.io/system-design-scenario/what-if-read-your-own-writes-broken)
+- **Scalability**
+  - [What if AI inference latency increases?](https://algorithmxlr8.io/system-design-scenario/what-if-ai-inference-latency-high)
+  - [What if network partition happens?](https://algorithmxlr8.io/system-design-scenario/what-if-network-partition)
+  - [What if 10M requests hit your service suddenly?](https://algorithmxlr8.io/system-design-scenario/what-if-10m-requests-spike)
+  - [What if CDN fails globally?](https://algorithmxlr8.io/system-design-scenario/what-if-cdn-fails)
+  - [What if Kubernetes node crashes?](https://algorithmxlr8.io/system-design-scenario/what-if-k8s-node-crashes)
+  - [What if retry mechanism causes cascading failures?](https://algorithmxlr8.io/system-design-scenario/what-if-retry-causes-cascading-failure)
+  - [What if one microservice becomes slow?](https://algorithmxlr8.io/system-design-scenario/what-if-microservice-slow)
+  - [What if system must scale from 1M to 1B users?](https://algorithmxlr8.io/system-design-scenario/what-if-scale-1m-to-1b-users)
+  - [What if traffic spikes 100x during sale/event?](https://algorithmxlr8.io/system-design-scenario/what-if-traffic-spikes-100x)
+  - [What if thundering herd problem happens?](https://algorithmxlr8.io/system-design-scenario/what-if-thundering-herd)
+  - [What if autoscaling doesn't scale fast enough?](https://algorithmxlr8.io/system-design-scenario/what-if-autoscaling-too-slow)
+  - [What if deployment breaks production?](https://algorithmxlr8.io/system-design-scenario/what-if-deployment-breaks-production)
+  - [What if load balancer becomes bottleneck?](https://algorithmxlr8.io/system-design-scenario/what-if-load-balancer-bottleneck)
+  - [What if users are spread across the globe?](https://algorithmxlr8.io/system-design-scenario/what-if-global-low-latency-needed)
+  - [What if serverless cold starts make latency unpredictable?](https://algorithmxlr8.io/system-design-scenario/what-if-cold-start-serverless)
+  - [What if your cloud bill doubles overnight?](https://algorithmxlr8.io/system-design-scenario/what-if-cost-doubles-overnight)
+  - [What if your logging bill grows larger than your compute bill?](https://algorithmxlr8.io/system-design-scenario/what-if-logs-cost-explodes)
+  - [What if the video transcoding queue backs up for hours?](https://algorithmxlr8.io/system-design-scenario/what-if-video-transcoding-queue-blows)
+  - [What if your recommendation model stops reflecting reality?](https://algorithmxlr8.io/system-design-scenario/what-if-recommendation-model-stale)
+  - [What if sticky sessions stop working?](https://algorithmxlr8.io/system-design-scenario/what-if-session-affinity-breaks)
+  - [What if one tenant degrades performance for everyone?](https://algorithmxlr8.io/system-design-scenario/what-if-multi-tenant-noisy-neighbor)
+  - [What if the cache is empty after a restart?](https://algorithmxlr8.io/system-design-scenario/what-if-cache-stampede-on-restart)
+  - [What if a nightly batch job no longer finishes in its window?](https://algorithmxlr8.io/system-design-scenario/what-if-batch-job-overruns-window)
+- **API**
+  - [What if one API starts timing out?](https://algorithmxlr8.io/system-design-scenario/what-if-api-timeout)
+  - [What if duplicate payments happen?](https://algorithmxlr8.io/system-design-scenario/what-if-duplicate-payments)
+  - [What if you must change an API without breaking clients?](https://algorithmxlr8.io/system-design-scenario/what-if-api-breaking-change)
+  - [What if you must paginate a huge dataset?](https://algorithmxlr8.io/system-design-scenario/what-if-paginate-huge-dataset)
+  - [What if you end up maintaining ten API versions?](https://algorithmxlr8.io/system-design-scenario/what-if-api-versioning-explodes)
+  - [What if a large file upload fails at ninety percent?](https://algorithmxlr8.io/system-design-scenario/what-if-file-upload-resume-needed)
+  - [What if webhook delivery to a customer keeps failing?](https://algorithmxlr8.io/system-design-scenario/what-if-webhook-delivery-fails)
+  - [What if a single GraphQL query can overload your backend?](https://algorithmxlr8.io/system-design-scenario/what-if-graphql-query-too-expensive)
+  - [What if a client retries a payment request without an idempotency key?](https://algorithmxlr8.io/system-design-scenario/what-if-idempotency-key-missing)
+- **Reliability**
+  - [What if one region completely fails?](https://algorithmxlr8.io/system-design-scenario/what-if-region-fails)
+  - [What if cloud provider region becomes unavailable?](https://algorithmxlr8.io/system-design-scenario/what-if-cloud-region-unavailable)
+  - [What if your database suddenly gets deleted?](https://algorithmxlr8.io/system-design-scenario/what-if-database-deleted)
+  - [What if data corruption happens silently?](https://algorithmxlr8.io/system-design-scenario/what-if-data-corruption-silent)
+  - [What if backups are corrupted?](https://algorithmxlr8.io/system-design-scenario/what-if-backups-corrupted)
+  - [What if disaster recovery also fails?](https://algorithmxlr8.io/system-design-scenario/what-if-disaster-recovery-fails)
+  - [What if you must choose between consistency and availability?](https://algorithmxlr8.io/system-design-scenario/what-if-cap-tradeoff-needed)
+  - [What if canary metrics are too noisy to make a decision?](https://algorithmxlr8.io/system-design-scenario/what-if-canary-metrics-ambiguous)
+  - [What if DNS changes do not propagate in time?](https://algorithmxlr8.io/system-design-scenario/what-if-dns-propagation-delays)
+  - [What if sampling means the trace you need was never recorded?](https://algorithmxlr8.io/system-design-scenario/what-if-tracing-sampling-hides-bug)
+  - [What if a multi-step workflow stalls halfway through?](https://algorithmxlr8.io/system-design-scenario/what-if-multi-step-workflow-stalls)
+  - [What if service discovery goes down?](https://algorithmxlr8.io/system-design-scenario/what-if-service-discovery-fails)
+  - [What if the feature flag service becomes unavailable?](https://algorithmxlr8.io/system-design-scenario/what-if-feature-flag-service-down)
+  - [What if your monitoring system goes down during an incident?](https://algorithmxlr8.io/system-design-scenario/what-if-monitoring-system-down)
+  - [What if a circuit breaker never closes again?](https://algorithmxlr8.io/system-design-scenario/what-if-circuit-breaker-stays-open)
+  - [What if a health check reports healthy but the service is broken?](https://algorithmxlr8.io/system-design-scenario/what-if-health-check-lies)
+  - [What if you cannot roll back a deployment?](https://algorithmxlr8.io/system-design-scenario/what-if-rollback-impossible)
+  - [What if a config change takes down the whole fleet instantly?](https://algorithmxlr8.io/system-design-scenario/what-if-config-change-breaks-fleet)
+- **Security**
+  - [What if authentication service goes down?](https://algorithmxlr8.io/system-design-scenario/what-if-auth-service-down)
+  - [What if secrets/API keys leak?](https://algorithmxlr8.io/system-design-scenario/what-if-api-keys-leak)
+  - [What if malicious traffic/DDoS attack comes?](https://algorithmxlr8.io/system-design-scenario/what-if-ddos-attack)
+  - [What if you must rate limit a public API?](https://algorithmxlr8.io/system-design-scenario/what-if-rate-limit-public-api)
+  - [What if a user demands deletion of all their data?](https://algorithmxlr8.io/system-design-scenario/what-if-pii-must-be-deleted)
+  - [What if someone tampers with the audit log?](https://algorithmxlr8.io/system-design-scenario/what-if-audit-log-tampered)
+  - [What if one tenant can see another tenant data?](https://algorithmxlr8.io/system-design-scenario/what-if-tenant-data-leaks-across)
+  - [What if data must never leave a specific country?](https://algorithmxlr8.io/system-design-scenario/what-if-gdpr-data-residency)
+  - [What if a TLS certificate expires in production?](https://algorithmxlr8.io/system-design-scenario/what-if-tls-certificate-expires)
+  - [What if a JWT access token is stolen?](https://algorithmxlr8.io/system-design-scenario/what-if-jwt-token-stolen)
+  - [What if your identity provider goes down?](https://algorithmxlr8.io/system-design-scenario/what-if-oauth-provider-down)
+- **Real-time**
+  - [What if millions of websocket connections drop together?](https://algorithmxlr8.io/system-design-scenario/what-if-websocket-mass-disconnect)
+  - [What if millions join livestream at same time?](https://algorithmxlr8.io/system-design-scenario/what-if-millions-join-livestream)
+  - [What if realtime analytics becomes delayed?](https://algorithmxlr8.io/system-design-scenario/what-if-realtime-analytics-delayed)
+  - [What if a celebrity post triggers a fanout storm?](https://algorithmxlr8.io/system-design-scenario/what-if-celebrity-fanout-storm)
+  - [What if your analytics numbers do not match the database?](https://algorithmxlr8.io/system-design-scenario/what-if-analytics-double-counts-events)
+  - [What if the online presence indicator is wrong?](https://algorithmxlr8.io/system-design-scenario/what-if-presence-system-wrong)
+  - [What if a long-lived gRPC stream keeps dropping?](https://algorithmxlr8.io/system-design-scenario/what-if-grpc-stream-breaks)
+  - [What if chat messages are lost or arrive twice?](https://algorithmxlr8.io/system-design-scenario/what-if-chat-messages-lost)
 
 ## 10. System Design Scenarios: LLD
 
-```text
-LLD Scenarios
-├── Concurrency
-│   ├── What if distributed lock is never released?
-│   ├── What if one request blocks entire thread pool?
-│   ├── What if API latency spikes under concurrency?
-│   ├── What if two threads update the same object simultaneously?
-│   ├── What if thread starvation happens?
-│   ├── What if multiple users book the same seat at the same time?
-│   ├── What if optimistic locking fails repeatedly?
-│   ├── What if deadlock occurs between threads/services?
-│   ├── What if pessimistic locking reduces throughput heavily?
-│   ├── What if concurrent writes overwrite each other?
-│   ├── What if a counter is incremented by many threads?
-│   ├── What if a singleton must be thread safe?
-│   ├── What if producers and consumers share a bounded buffer?
-│   ├── What if you must design a rate limiter?
-│   ├── What if a scheduled job must run exactly once across many instances?
-│   ├── What if you must design a thread pool from scratch?
-│   ├── What if you must design a database connection pool?
-│   ├── What if you must design a read-write lock?
-│   ├── What if you must design a delayed task queue?
-│   ├── What if you must design a counting semaphore?
-│   └── What if you must design an in-process task scheduler?
-├── Messaging
-│   ├── What if queue consumers become slower than producers?
-│   ├── What if messages arrive out of order?
-│   ├── What if queue processing fails midway?
-│   ├── What if event consumers process duplicate events?
-│   ├── What if exactly-once processing is required?
-│   ├── What if you must design the storage layer for a chat app?
-│   ├── What if you must design a multi-channel notification service?
-│   └── What if you must design an in-process event bus?
-├── AI/ML
-│   ├── What if vector DB latency increases suddenly?
-│   ├── What if GPU queue starvation happens?
-│   ├── What if AI inference requests suddenly become 100x?
-│   ├── What if you must design a prompt template system for an LLM app?
-│   ├── What if embedding generation costs dominate your AI feature?
-│   ├── What if you must enforce a per-user token budget for an LLM feature?
-│   └── What if you must route requests across several AI models?
-├── Resilience
-│   ├── What if rate limiter itself becomes bottleneck?
-│   ├── What if DB connection pool exhausts?
-│   ├── What if async tasks fail silently?
-│   ├── What if one service causes cascading failures across system?
-│   ├── What if one service retries infinitely and floods another service?
-│   ├── What if one API dependency becomes slow?
-│   ├── What if third-party service fails randomly?
-│   ├── What if one dependency must not be able to exhaust your threads?
-│   ├── What if you must implement a circuit breaker class?
-│   ├── What if you must design a retry mechanism?
-│   └── What if you must build a reusable idempotency layer?
-├── Caching
-│   ├── What if Redis cache crashes suddenly?
-│   ├── What if stale cache causes financial inconsistency?
-│   ├── What if cache data becomes stale after DB update?
-│   ├── What if you must design an LRU cache?
-│   ├── What if you must design a real-time leaderboard?
-│   └── What if you must design search autocomplete?
-├── Transactions
-│   ├── What if compensation transaction also fails?
-│   ├── What if saga transaction fails midway?
-│   ├── What if retry causes duplicate payment/order?
-│   ├── What if transaction partially succeeds?
-│   ├── What if you must design hotel room availability and booking?
-│   ├── What if you must design a movie ticket booking system?
-│   ├── What if you must design a digital wallet service?
-│   ├── What if you must design an ATM?
-│   ├── What if you must design an inventory reservation service?
-│   └── What if you must design an expense splitting app?
-├── Design Patterns
-│   ├── What if millions of objects are created every second?
-│   ├── What if memory usage keeps increasing slowly?
-│   ├── What if one class becomes too tightly coupled with others?
-│   ├── What if one module becomes impossible to extend?
-│   ├── What if plugin support is needed dynamically?
-│   ├── What if object creation is extremely expensive?
-│   ├── What if new features keep breaking old code?
-│   ├── What if object creation depends on type or configuration?
-│   ├── What if an algorithm must be swappable at runtime?
-│   ├── What if many objects must react to one change?
-│   ├── What if an object has complex state transitions?
-│   ├── What if an object has too many constructor parameters?
-│   ├── What if a feature needs unlimited undo and redo?
-│   ├── What if you must design a logging library?
-│   ├── What if one class has grown to three thousand lines?
-│   ├── What if shared objects keep getting mutated unexpectedly?
-│   ├── What if your classes are impossible to unit test?
-│   ├── What if you must design the matching layer of a ride sharing app?
-│   ├── What if you must design the order lifecycle for food delivery?
-│   ├── What if you must design a parking lot system?
-│   ├── What if you must design an elevator control system?
-│   ├── What if you must design a vending machine?
-│   ├── What if you must design a coupon and discount engine?
-│   ├── What if you must design a chess game?
-│   ├── What if you must design snakes and ladders?
-│   ├── What if you must design a library management system?
-│   └── What if you must design tic tac toe for any board size?
-├── Deployment
-│   ├── What if rollback of feature is needed instantly?
-│   ├── What if configuration must reload without a restart?
-│   ├── What if you must design A/B test assignment?
-│   └── What if you must build the feature flag evaluation engine?
-└── Storage
-    ├── What if database shard becomes hotspot?
-    ├── What if you must design an embedded key value store?
-    ├── What if every change to an entity must be auditable?
-    ├── What if you must design an in-memory file system?
-    ├── What if objects vanish from a hash set after being modified?
-    ├── What if date handling keeps producing off-by-one-day bugs?
-    └── What if you must design a URL shortener?
-```
+- **Concurrency**
+  - [What if distributed lock is never released?](https://algorithmxlr8.io/system-design-scenario/lld-distributed-lock-unreleased)
+  - [What if one request blocks entire thread pool?](https://algorithmxlr8.io/system-design-scenario/lld-one-request-blocks-thread-pool)
+  - [What if API latency spikes under concurrency?](https://algorithmxlr8.io/system-design-scenario/lld-api-latency-spikes)
+  - [What if two threads update the same object simultaneously?](https://algorithmxlr8.io/system-design-scenario/lld-two-threads-same-object)
+  - [What if thread starvation happens?](https://algorithmxlr8.io/system-design-scenario/lld-thread-starvation)
+  - [What if multiple users book the same seat at the same time?](https://algorithmxlr8.io/system-design-scenario/lld-seat-booking-race)
+  - [What if optimistic locking fails repeatedly?](https://algorithmxlr8.io/system-design-scenario/lld-optimistic-locking-fails-repeatedly)
+  - [What if deadlock occurs between threads/services?](https://algorithmxlr8.io/system-design-scenario/lld-deadlock)
+  - [What if pessimistic locking reduces throughput heavily?](https://algorithmxlr8.io/system-design-scenario/lld-pessimistic-locking-throughput)
+  - [What if concurrent writes overwrite each other?](https://algorithmxlr8.io/system-design-scenario/lld-concurrent-writes-overwrite)
+  - [What if a counter is incremented by many threads?](https://algorithmxlr8.io/system-design-scenario/lld-thread-safe-counter)
+  - [What if a singleton must be thread safe?](https://algorithmxlr8.io/system-design-scenario/lld-singleton-thread-safe)
+  - [What if producers and consumers share a bounded buffer?](https://algorithmxlr8.io/system-design-scenario/lld-producer-consumer-buffer)
+  - [What if you must design a rate limiter?](https://algorithmxlr8.io/system-design-scenario/lld-design-rate-limiter)
+  - [What if a scheduled job must run exactly once across many instances?](https://algorithmxlr8.io/system-design-scenario/lld-design-cron-service)
+  - [What if you must design a thread pool from scratch?](https://algorithmxlr8.io/system-design-scenario/lld-design-thread-pool)
+  - [What if you must design a database connection pool?](https://algorithmxlr8.io/system-design-scenario/lld-design-connection-pool)
+  - [What if you must design a read-write lock?](https://algorithmxlr8.io/system-design-scenario/lld-design-read-write-lock)
+  - [What if you must design a delayed task queue?](https://algorithmxlr8.io/system-design-scenario/lld-design-delay-queue)
+  - [What if you must design a counting semaphore?](https://algorithmxlr8.io/system-design-scenario/lld-design-semaphore)
+  - [What if you must design an in-process task scheduler?](https://algorithmxlr8.io/system-design-scenario/lld-design-task-scheduler)
+- **Messaging**
+  - [What if queue consumers become slower than producers?](https://algorithmxlr8.io/system-design-scenario/lld-consumers-slower-producers)
+  - [What if messages arrive out of order?](https://algorithmxlr8.io/system-design-scenario/lld-messages-out-of-order)
+  - [What if queue processing fails midway?](https://algorithmxlr8.io/system-design-scenario/lld-queue-processing-fails-midway)
+  - [What if event consumers process duplicate events?](https://algorithmxlr8.io/system-design-scenario/lld-duplicate-events)
+  - [What if exactly-once processing is required?](https://algorithmxlr8.io/system-design-scenario/lld-exactly-once-needed)
+  - [What if you must design the storage layer for a chat app?](https://algorithmxlr8.io/system-design-scenario/lld-design-chat-message-store)
+  - [What if you must design a multi-channel notification service?](https://algorithmxlr8.io/system-design-scenario/lld-design-notification-service)
+  - [What if you must design an in-process event bus?](https://algorithmxlr8.io/system-design-scenario/lld-design-event-bus)
+- **AI/ML**
+  - [What if vector DB latency increases suddenly?](https://algorithmxlr8.io/system-design-scenario/lld-vector-db-latency)
+  - [What if GPU queue starvation happens?](https://algorithmxlr8.io/system-design-scenario/lld-gpu-starvation)
+  - [What if AI inference requests suddenly become 100x?](https://algorithmxlr8.io/system-design-scenario/lld-ai-inference-100x)
+  - [What if you must design a prompt template system for an LLM app?](https://algorithmxlr8.io/system-design-scenario/lld-design-prompt-template-engine)
+  - [What if embedding generation costs dominate your AI feature?](https://algorithmxlr8.io/system-design-scenario/lld-design-embedding-cache)
+  - [What if you must enforce a per-user token budget for an LLM feature?](https://algorithmxlr8.io/system-design-scenario/lld-design-llm-token-budget)
+  - [What if you must route requests across several AI models?](https://algorithmxlr8.io/system-design-scenario/lld-design-model-router)
+- **Resilience**
+  - [What if rate limiter itself becomes bottleneck?](https://algorithmxlr8.io/system-design-scenario/lld-rate-limiter-bottleneck)
+  - [What if DB connection pool exhausts?](https://algorithmxlr8.io/system-design-scenario/lld-db-connection-pool-exhausts)
+  - [What if async tasks fail silently?](https://algorithmxlr8.io/system-design-scenario/lld-async-tasks-fail-silently)
+  - [What if one service causes cascading failures across system?](https://algorithmxlr8.io/system-design-scenario/lld-cascading-failures)
+  - [What if one service retries infinitely and floods another service?](https://algorithmxlr8.io/system-design-scenario/lld-service-retries-flood)
+  - [What if one API dependency becomes slow?](https://algorithmxlr8.io/system-design-scenario/lld-api-dependency-slow)
+  - [What if third-party service fails randomly?](https://algorithmxlr8.io/system-design-scenario/lld-third-party-fails-randomly)
+  - [What if one dependency must not be able to exhaust your threads?](https://algorithmxlr8.io/system-design-scenario/lld-design-bulkhead-isolation)
+  - [What if you must implement a circuit breaker class?](https://algorithmxlr8.io/system-design-scenario/lld-design-circuit-breaker)
+  - [What if you must design a retry mechanism?](https://algorithmxlr8.io/system-design-scenario/lld-design-retry-with-backoff)
+  - [What if you must build a reusable idempotency layer?](https://algorithmxlr8.io/system-design-scenario/lld-design-idempotency-layer)
+- **Caching**
+  - [What if Redis cache crashes suddenly?](https://algorithmxlr8.io/system-design-scenario/lld-redis-crashes)
+  - [What if stale cache causes financial inconsistency?](https://algorithmxlr8.io/system-design-scenario/lld-stale-cache-financial)
+  - [What if cache data becomes stale after DB update?](https://algorithmxlr8.io/system-design-scenario/lld-cache-stale-after-db)
+  - [What if you must design an LRU cache?](https://algorithmxlr8.io/system-design-scenario/lld-lru-cache-design)
+  - [What if you must design a real-time leaderboard?](https://algorithmxlr8.io/system-design-scenario/lld-design-leaderboard)
+  - [What if you must design search autocomplete?](https://algorithmxlr8.io/system-design-scenario/lld-design-search-autocomplete)
+- **Transactions**
+  - [What if compensation transaction also fails?](https://algorithmxlr8.io/system-design-scenario/lld-compensation-also-fails)
+  - [What if saga transaction fails midway?](https://algorithmxlr8.io/system-design-scenario/lld-saga-fails-midway)
+  - [What if retry causes duplicate payment/order?](https://algorithmxlr8.io/system-design-scenario/lld-retry-duplicate-payment)
+  - [What if transaction partially succeeds?](https://algorithmxlr8.io/system-design-scenario/lld-partial-transaction-success)
+  - [What if you must design hotel room availability and booking?](https://algorithmxlr8.io/system-design-scenario/lld-design-hotel-booking)
+  - [What if you must design a movie ticket booking system?](https://algorithmxlr8.io/system-design-scenario/lld-design-movie-ticket-booking)
+  - [What if you must design a digital wallet service?](https://algorithmxlr8.io/system-design-scenario/lld-design-wallet-service)
+  - [What if you must design an ATM?](https://algorithmxlr8.io/system-design-scenario/lld-design-atm)
+  - [What if you must design an inventory reservation service?](https://algorithmxlr8.io/system-design-scenario/lld-design-inventory-service)
+  - [What if you must design an expense splitting app?](https://algorithmxlr8.io/system-design-scenario/lld-design-splitwise)
+- **Design Patterns**
+  - [What if millions of objects are created every second?](https://algorithmxlr8.io/system-design-scenario/lld-millions-objects-per-second)
+  - [What if memory usage keeps increasing slowly?](https://algorithmxlr8.io/system-design-scenario/lld-memory-leak)
+  - [What if one class becomes too tightly coupled with others?](https://algorithmxlr8.io/system-design-scenario/lld-tight-coupling)
+  - [What if one module becomes impossible to extend?](https://algorithmxlr8.io/system-design-scenario/lld-module-not-extensible)
+  - [What if plugin support is needed dynamically?](https://algorithmxlr8.io/system-design-scenario/lld-dynamic-plugin-support)
+  - [What if object creation is extremely expensive?](https://algorithmxlr8.io/system-design-scenario/lld-expensive-object-creation)
+  - [What if new features keep breaking old code?](https://algorithmxlr8.io/system-design-scenario/lld-new-features-break-old-code)
+  - [What if object creation depends on type or configuration?](https://algorithmxlr8.io/system-design-scenario/lld-factory-object-creation)
+  - [What if an algorithm must be swappable at runtime?](https://algorithmxlr8.io/system-design-scenario/lld-strategy-swap-behavior)
+  - [What if many objects must react to one change?](https://algorithmxlr8.io/system-design-scenario/lld-observer-notify-many)
+  - [What if an object has complex state transitions?](https://algorithmxlr8.io/system-design-scenario/lld-state-machine-design)
+  - [What if an object has too many constructor parameters?](https://algorithmxlr8.io/system-design-scenario/lld-builder-many-params)
+  - [What if a feature needs unlimited undo and redo?](https://algorithmxlr8.io/system-design-scenario/lld-design-undo-redo)
+  - [What if you must design a logging library?](https://algorithmxlr8.io/system-design-scenario/lld-design-logger)
+  - [What if one class has grown to three thousand lines?](https://algorithmxlr8.io/system-design-scenario/lld-god-class-refactor)
+  - [What if shared objects keep getting mutated unexpectedly?](https://algorithmxlr8.io/system-design-scenario/lld-immutable-objects-needed)
+  - [What if your classes are impossible to unit test?](https://algorithmxlr8.io/system-design-scenario/lld-dependency-injection-needed)
+  - [What if you must design the matching layer of a ride sharing app?](https://algorithmxlr8.io/system-design-scenario/lld-design-ride-sharing)
+  - [What if you must design the order lifecycle for food delivery?](https://algorithmxlr8.io/system-design-scenario/lld-design-food-delivery)
+  - [What if you must design a parking lot system?](https://algorithmxlr8.io/system-design-scenario/lld-design-parking-lot)
+  - [What if you must design an elevator control system?](https://algorithmxlr8.io/system-design-scenario/lld-design-elevator-system)
+  - [What if you must design a vending machine?](https://algorithmxlr8.io/system-design-scenario/lld-design-vending-machine)
+  - [What if you must design a coupon and discount engine?](https://algorithmxlr8.io/system-design-scenario/lld-design-coupon-engine)
+  - [What if you must design a chess game?](https://algorithmxlr8.io/system-design-scenario/lld-design-chess-game)
+  - [What if you must design snakes and ladders?](https://algorithmxlr8.io/system-design-scenario/lld-design-snake-ladder)
+  - [What if you must design a library management system?](https://algorithmxlr8.io/system-design-scenario/lld-design-library-management)
+  - [What if you must design tic tac toe for any board size?](https://algorithmxlr8.io/system-design-scenario/lld-design-tic-tac-toe)
+- **Deployment**
+  - [What if rollback of feature is needed instantly?](https://algorithmxlr8.io/system-design-scenario/lld-feature-rollback-instant)
+  - [What if configuration must reload without a restart?](https://algorithmxlr8.io/system-design-scenario/lld-design-config-hot-reload)
+  - [What if you must design A/B test assignment?](https://algorithmxlr8.io/system-design-scenario/lld-design-ab-test-assignment)
+  - [What if you must build the feature flag evaluation engine?](https://algorithmxlr8.io/system-design-scenario/lld-design-feature-flag-client)
+- **Storage**
+  - [What if database shard becomes hotspot?](https://algorithmxlr8.io/system-design-scenario/lld-shard-hotspot)
+  - [What if you must design an embedded key value store?](https://algorithmxlr8.io/system-design-scenario/lld-design-key-value-store)
+  - [What if every change to an entity must be auditable?](https://algorithmxlr8.io/system-design-scenario/lld-design-audit-trail)
+  - [What if you must design an in-memory file system?](https://algorithmxlr8.io/system-design-scenario/lld-design-file-system)
+  - [What if objects vanish from a hash set after being modified?](https://algorithmxlr8.io/system-design-scenario/lld-equals-hashcode-broken)
+  - [What if date handling keeps producing off-by-one-day bugs?](https://algorithmxlr8.io/system-design-scenario/lld-time-zone-bugs)
+  - [What if you must design a URL shortener?](https://algorithmxlr8.io/system-design-scenario/lld-design-url-shortener)
 
 ---
 
